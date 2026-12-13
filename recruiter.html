@@ -33,6 +33,14 @@
     .r-brand-visual{margin:24px 0 0;padding:24px;background:#071012;border:1px solid #dce4e3;border-radius:16px}.r-brand-visual img{display:block;width:100%;max-width:920px;height:auto;margin:0 auto}
     @media(max-width:760px){.r-hero{grid-template-columns:1fr}.r-grid{grid-template-columns:1fr}.r-role{grid-template-columns:1fr;gap:4px}.r-contact{align-items:flex-start;flex-direction:column}.r-top{align-items:flex-start;flex-direction:column}.r-hero{padding-top:45px}}
     @media print{.r-actions,.r-contact-links{display:none!important}.recruiter-page-wrap{width:100%;margin:0}.r-hero{padding-top:20px}.r-section{padding:25px 0}.r-card{break-inside:avoid}}
+    @media screen {
+    .r-hero{padding:44px 0 38px;gap:32px}
+    .r-hero h1{font-size:clamp(2.8rem,6vw,5rem);line-height:1}
+    .r-card{border-radius:12px}
+    .r-actions .btn,.r-contact-links .btn{min-height:44px}
+    a:focus-visible,button:focus-visible{outline:2px solid #285d58;outline-offset:4px}
+  }
+  @media screen and (max-width:760px){.r-hero{grid-template-columns:1fr;gap:20px}.r-top{flex-wrap:wrap}}
   </style>
 </head>
 <body>
@@ -74,7 +82,7 @@
 
       <section class="r-section">
         <div class="r-kicker">CORE TECHNOLOGIES</div>
-        <h2>Searchable technical footprint</h2>
+        <h2>Technical capabilities</h2>
         <div class="r-chips">
           <span>Splunk Enterprise</span><span>Splunk Cloud</span><span>Splunk Enterprise Security</span><span>SPL</span><span>Universal Forwarder</span>
           <span>Microsoft Defender XDR</span><span>Defender for Endpoint</span><span>Defender for Identity</span><span>Microsoft Intune</span><span>Microsoft Entra ID</span>
@@ -85,7 +93,7 @@
 
       <section class="r-section">
         <div class="r-kicker">SELECTED ENGINEERING EVIDENCE</div>
-        <h2>Proof beyond a technology list</h2>
+        <h2>Selected engineering experience</h2>
         <div class="r-grid">
           <div class="r-card"><h3>Splunk platform upgrade & assurance</h3><p><strong>Verified delivery.</strong> Upgraded a Linux-based Splunk Enterprise system and validated service identity, operational roles, Cloud forwarding, Deployment Server activity, KV Store readiness, certificate continuity, and post-change health.</p></div>
           <div class="r-card"><h3>Universal Forwarder production method</h3><p><strong>Verified method.</strong> Converted pilot findings into explicit go/no-go criteria, package validation, service checks, telemetry confirmation, and a reusable production runbook.</p></div>
@@ -109,7 +117,7 @@
       </section>
 
       <section class="r-contact">
-        <div><div class="r-kicker">CONTACT</div><h2>Open to the right engineering conversation.</h2><p>Interested in Security Systems Engineering, Security Engineering, Detection / SIEM Engineering, and security-architecture-track opportunities where production ownership and cross-domain depth matter.</p></div>
+        <div><div class="r-kicker">CONTACT</div><h2>Connect professionally.</h2><p>Interested in Security Systems Engineering, Security Engineering, Detection / SIEM Engineering, and security-architecture-track opportunities where production ownership and cross-domain depth matter.</p></div>
         <div class="r-contact-links"><a class="btn btn-primary" href="https://www.linkedin.com/in/ricardo-frontera-9a234610" target="_blank" rel="noreferrer">LinkedIn</a><a class="btn btn-outline" href="https://github.com/vidrarch" target="_blank" rel="noreferrer">GitHub // VIDRARCH</a></div>
       </section>
     </main>
