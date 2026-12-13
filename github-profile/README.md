@@ -1,5 +1,9 @@
 # VIDRARCH // Security Systems Engineering
 
+**Ricardo Frontera | Security Systems Engineer**
+
+Cybersecurity Architecture · Enterprise Engineering · Operational Resilience
+
 **Architect. Defend. Endure.**
 
 I'm Ricardo Frontera, a Security Systems Engineer working across enterprise security platforms, infrastructure, and cyber defense. My background spans more than 25 years in professional IT — from endpoint and enterprise support through systems administration and into security engineering.
