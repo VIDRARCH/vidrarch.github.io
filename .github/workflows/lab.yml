@@ -11,3 +11,5 @@ jobs:
           persist-credentials: false
       - run: python3 -m venv /tmp/lab && /tmp/lab/bin/pip install playwright && /tmp/lab/bin/playwright install chromium
       - run: /tmp/lab/bin/python lab-test.py
+      - run: node check.cjs
+      - run: /tmp/lab/bin/python lens-test.py

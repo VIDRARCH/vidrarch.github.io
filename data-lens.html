@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!--
+MIT License
+
+Copyright (c) 2026 Ricardo Frontera
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of the HTML, CSS, JavaScript, and utility scripts in this repository that are
+not brand assets, personal portfolio content, or case-study content (the
+"Software"), to deal in the Software without restriction, including without
+limitation the rights to use, copy, modify, merge, publish, distribute,
+sublicense, and/or sell copies of the Software, and to permit persons to whom
+the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+-->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-z08ta58UVOmZOmPuljJHVE8ZBO2jlKjvdKP/Qbe2j1w='; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Data Lens · VIDRARCH Engineering Lab</title>
+<style>
+:root{color-scheme:dark;--light:#e9f5f3;--soft:#a5bdbf;--mint:#80e7da;--gold:#e6bc71;--edge:#29444a;--ink:#071113;--panel:#0d1b1f}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% 0%,#123738,transparent 48%),var(--ink);color:var(--light);font:16px/1.55 system-ui,sans-serif;min-height:100vh}
+header,main,footer{width:min(1230px,93%);margin:auto}
+header,footer,.line,.controls,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.line{justify-content:space-between}
+header,footer{padding:20px 0;border-bottom:1px solid var(--edge)}
+a,em{color:var(--mint);font-style:normal;text-underline-offset:4px}
+.brand{letter-spacing:.19em;font-weight:850;color:var(--light);text-decoration:none}
+.mono,small,summary{font:600 12px/1.55 ui-monospace,Consolas,monospace;letter-spacing:.06em}
+.gold,summary{color:var(--gold)}
+.hero{display:grid;grid-template-columns:1fr 320px;align-items:center;gap:22px;margin:36px 0 26px}
+h1,h2,p{margin:0}h1{font-size:clamp(46px,6vw,82px);line-height:1.08;letter-spacing:-.06em}h2{font-size:20px;letter-spacing:-.025em}
+p,footer,small{color:var(--soft)}p{margin:9px 0;max-width:75ch}
+svg{width:100%;height:112px}
+button,select,input,textarea{font:inherit;color:inherit;background:#102428;border:1px solid #385459;border-radius:8px;padding:9px 14px;max-width:100%}
+button,select,summary{cursor:pointer}button,select{font-size:14px;font-weight:600}
+button:hover,select:hover{border-color:var(--mint)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+nav{gap:5px;padding:6px;background:#061012;border:1px solid var(--edge);border-radius:14px}
+nav button{flex:1;white-space:nowrap;background:transparent;border-color:transparent;padding:12px;color:var(--soft)}
+nav button[aria-pressed=true]{background:#163637;color:var(--mint);border-color:#36726f}
+.primary{color:#141810;background:var(--gold);border-color:var(--gold)}
+#intro{margin:18px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+article,.trail{border:1px solid var(--edge);background:var(--panel);padding:19px;border-radius:15px;min-width:0}
+article{display:flex;flex-direction:column}
+textarea,pre{display:block;white-space:pre-wrap;overflow-wrap:anywhere;background:#060f12;border:1px solid #203a40;border-radius:9px;color:#d1e7e4;font:14px/1.65 Consolas,ui-monospace,monospace;padding:15px;width:100%;margin:14px 0;tab-size:2;overflow:auto;resize:vertical}
+#source,#answer{min-height:255px;height:31vh;flex:1 1 auto}#answer{border-left:3px solid var(--mint)}
+#other{height:155px}#status{margin:16px 0;color:var(--mint);overflow-wrap:anywhere}#status.bad{color:#ffb292}
+.trail{margin-bottom:16px}#sequence{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#sequence button{background:#102529}#sequence .current{color:var(--mint);border-color:var(--mint)}
+#stats{margin-top:15px;display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.metric{border-top:2px solid var(--edge);padding:10px 2px;overflow-wrap:anywhere}
+strong{display:block;font-size:23px;font-variant-numeric:tabular-nums}
+details{margin:22px 0;border-top:1px solid var(--edge);padding-top:18px}
+footer{border-top:1px solid var(--edge);font-size:14px;margin-top:30px}
+[hidden]{display:none!important}
+@media(max-width:800px){.hero,.grid{grid-template-columns:1fr}.hero{margin:25px 0 15px}svg{display:none}article,.trail{padding:13px}nav button{flex-basis:29%;padding:9px 4px;font-size:13px}#source,#answer{height:220px;min-height:175px}button,select{padding:9px 10px}.controls{gap:6px}.metric small{font-size:10px}header{gap:8px}h2{font-size:18px}}
+</style></head>
+<body spellcheck="false">
+<header><div class="controls"><a href="lab.html" class="brand">VIDRARCH</a><span class="gold mono">//</span><a href="lab.html">Engineering lab</a></div><div class="controls"><span class="mono"><em>●</em> LOCAL PROCESSING</span><button id="offline">Save offline copy</button></div></header>
+<main><div class="hero"><div><small class="gold">PUBLIC TOOL &nbsp; / &nbsp; 01</small><h1>Data <em>Lens.</em></h1><p>Make sense of an export, compare two versions or prepare a sample for sharing. Start with the example or bring your own non-sensitive text.</p></div>
+<svg viewBox="0 0 320 112" aria-hidden="true"><defs><pattern id="ticks" width="12" height="18" patternUnits="userSpaceOnUse"><path d="M2 3v10" stroke="#527c78"/></pattern></defs><rect y="16" width="320" height="80" fill="url(#ticks)"/><path d="M0 57H75L104 26L147 83L195 24L224 57H320" fill="none" stroke="#7fe7dc" stroke-width="2"/><circle cx="147" cy="56" r="49" stroke="#e6bc71" stroke-width="2" fill="#103638" fill-opacity=".55"/><path d="M182 90l20 20" stroke="#e6bc71" stroke-width="5"/><circle cx="147" cy="83" r="5" fill="#e6bc71"/></svg></div>
+<nav id="tasks" aria-label="Choose a task"></nav>
+<div class="line" id="intro"><p id="hint"></p><button id="example">Use example</button></div>
+<section class="trail" id="flow" hidden><div class="line"><h2>Transformation history</h2><div class="controls"><select id="choice" aria-label="Transformation"></select><button id="append">Add step</button></div></div>
+<div id="sequence"></div><div class="line"><small>Choose a step to preview it. Plans contain tool names only.</small><div class="controls"><button id="undo">Undo last</button><button id="savePlan">Save plan</button><button id="loadPlan">Load plan</button><input hidden type="file" id="planFile" accept=".json"></div></div></section>
+<div class="grid">
+<article><div class="line"><h2 id="inputLabel">Source</h2><div class="controls"><button id="read">Open text</button><input hidden type="file" id="pick" accept=".txt,.json,.log,.csv,.jsonl,.xml,.md"><button id="clear">Clear</button></div></div>
+<textarea aria-labelledby="inputLabel" maxlength="262144" id="source" autocomplete="off" placeholder="Paste UTF-8 text or drop a text file"></textarea>
+<div id="pair" hidden><label for="other">Revised JSON</label><textarea id="other" maxlength="262144" autocomplete="off"></textarea></div>
+<div class="line"><small id="bytes"></small><button class="primary" id="execute">Analyze →</button></div></article>
+<article><div class="line"><h2>Result</h2><div class="controls"><button id="copy">Copy</button><button id="save">Save text</button></div></div>
+<pre tabindex="0" id="answer" aria-label="Result"></pre><div class="line"><small id="foot"></small><button id="advance">Use result as input</button></div></article></div>
+<div id="stats"></div><p id="status" role="status"></p>
+<details><summary>Privacy, limitations and offline use</summary>
+<p>This page reads up to 256 KiB of UTF-8 text per source. It processes data in this tab, without analytics or automatic storage. Hosting requests still reach GitHub Pages. For disconnected use, save the offline copy and open it in a current browser.</p>
+<p>Use synthetic or approved non-sensitive samples. Masking can miss secrets and identifying details. Inspect every result before copying it. Clipboard, downloads, browser extensions and session recovery are outside the tool’s control. Hashes apply to editor text after newline normalization, not original file bytes.</p>
+<p>Only click through to external sites when you intend to leave the tool. The offline copy always starts with synthetic examples. No inputs or results are embedded.</p></details>
+<details><summary>Design credits and code license</summary><p>Data Lens is an independent VIDRARCH project. GCHQ’s <a href="https://gchq.github.io/CyberChef/" rel="noreferrer">CyberChef</a> inspired the general idea of composing data transformations in a browser. No affiliation or endorsement is implied. This implementation uses native browser APIs and its own interface, examples and source code.</p><p>Reusable code is covered by the portfolio’s <a href="https://github.com/VIDRARCH/vidrarch.github.io/blob/main/LICENSE-CODE">MIT license</a>. VIDRARCH branding is separate. The license text is included in the HTML source.</p></details>
+<noscript>This tool needs JavaScript to process data locally.</noscript></main>
+<footer><span>Ricardo Frontera · Security Systems Engineer</span><a href="lab.html">Return to lab</a></footer>
+<script>'use strict';
+// Data Lens. All processing takes place in this document.
+const limit=262144;
+const coder=new TextEncoder();
+function requireValue(condition,message){if(!condition)throw new Error(message)}
+function sizeOf(text){return coder.encode(text).byteLength}
+function checked(text){
+ requireValue(sizeOf(text)<=limit,'This input exceeds the 256 KiB limit.');
+ return text;
+}
+function parse(text){
+ try{return JSON.parse(text)}catch{throw Error('Check the JSON syntax, quotation marks and commas.')}
+}
+function show(data){
+ const s=JSON.stringify(data,null,2);
+ requireValue(s.length<=1048576,'Result too large. Split the sample into smaller pieces.');
+ return s;
+}
+const asHex=buf=>Array.from(buf,v=>v.toString(16).padStart(2,'0')).join('');
+async function fingerprint(text,alg='SHA-256'){
+ requireValue(globalThis.crypto?.subtle,'Hashing requires a secure browser context. Use the HTTPS site or a supported local browser.');
+ return asHex(new Uint8Array(await crypto.subtle.digest(alg,coder.encode(text))));
+}
+function encode64(text){
+ let binary='';
+ for(const byte of coder.encode(text))binary+=String.fromCharCode(byte);
+ return btoa(binary);
+}
+function decode64(text){
+ const x=text.replace(/\s/g,'').replaceAll('-','+').replaceAll('_','/');
+ requireValue(/^[a-zA-Z0-9+/]*={0,2}$/.test(x),'Invalid Base64 alphabet.');
+ try{return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(x),ch=>ch.charCodeAt(0)))}
+ catch{throw Error('Expected Base64 containing UTF-8 text. Binary output is unsupported.')}
+}
+function scrub(s){
+ const aliases=new Map(),hits=new Map();
+ function replace(category,value){
+  if(!aliases.has(category))aliases.set(category,new Map());
+  const bucket=aliases.get(category);
+  if(!bucket.has(value))bucket.set(value,bucket.size+1);
+  hits.set(category,(hits.get(category)||0)+1);
+  return '['+category+'-'+bucket.get(value)+']';
+ }
+ const rules=[
+  [/^(?:authorization|cookie|set-cookie|proxy-authorization):[^\n]*/gim,'HEADER'],
+  [/\bBearer[ \t]+\S+/gi,'TOKEN'],
+  [/\beyJ[\w-]+\.[\w-]+\.[\w-]*/g,'JWT'],
+  [/\b[\w.+%-]{1,100}@[\w.-]{1,200}\.[a-z]{2,32}\b/gi,'EMAIL'],
+  [/\b(?:\d{1,3}\.){3}\d{1,3}\b/g,'IP'],
+  [/\b[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}\b/gi,'ID']
+ ];
+ let result=s.replace(/("(?:password|passwd|secret|token|access_token|refresh_token|client_secret|api_?key|authorization|username|hostname|host|userPrincipalName)"\s*:\s*)("(?:[^"\\]|\\.)*")/gi,(_,key,value)=>key+JSON.stringify(replace('FIELD',value)));
+ for(const [pattern,name] of rules)result=result.replace(pattern,value=>replace(name,value));
+ const total=[...hits.values()].reduce((a,b)=>a+b,0);
+ return {result,total,distinct:[...aliases.values()].reduce((a,b)=>a+b.size,0),summary:[...hits].map(([k,n])=>k+' × '+n).join(' · ')};
+}
+const steps=new Map([
+ ['Decode Base64',decode64],['Encode Base64',encode64],
+ ['Decode URL component',decodeURIComponent],['Encode URL component',encodeURIComponent],
+ ['Format JSON',s=>show(parse(s))],['Minify JSON',s=>JSON.stringify(parse(s))],
+ ['Mask common identifiers',s=>scrub(s).result],
+ ['Make URLs inactive',s=>s.replace(/https?:\/\/[^\s"'<>]+/gi,v=>v.replace(/^http/i,'hxxp').replaceAll('.','[.]'))],
+ ['Normalize Unicode',s=>s.normalize('NFC')],['Trim each line',s=>s.split('\n').map(x=>x.trim()).join('\n')],
+ ['Remove duplicate lines',s=>[...new Set(s.split('\n'))].join('\n')],
+ ['Sort lines',s=>s.split('\n').sort().join('\n')],
+ ['UTF-8 to hex',s=>asHex(coder.encode(s))],
+ ['Hex to UTF-8',s=>{
+  const x=s.replace(/\s/g,'');
+  requireValue(/^(?:[a-f0-9]{2})+$/i.test(x),'Enter complete pairs of hex digits.');
+  return new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(x.match(/../g),v=>parseInt(v,16)));
+ }],
+ ['Unix time to UTC',s=>{
+  const t=s.trim();requireValue(/^\d{10}(\d{3})?$/.test(t),'Use 10-digit seconds or 13-digit milliseconds.');
+  return new Date(Number(t)*(t.length===10?1000:1)).toISOString();
+ }],
+ ['SHA-256',s=>fingerprint(s)],['SHA-384',s=>fingerprint(s,'SHA-384')],['SHA-512',s=>fingerprint(s,'SHA-512')]
+]);
+function validPlan(v){
+ return Array.isArray(v)&&v.length<=12&&v.every(x=>steps.has(x));
+}
+async function compose(s,plan){
+ requireValue(validPlan(plan)&&plan.length,'Add a step to begin.');
+ let cursor=checked(s);
+ for(const [i,n] of plan.entries()){
+  try{cursor=checked(await steps.get(n)(cursor))}
+  catch(e){throw Error('Step '+(i+1)+' · '+n+' — '+e.message)}
+ }
+ return cursor;
+}
+function compare(a,b){
+ const diffs=[],totals={Added:0,Changed:0,Removed:0};
+ function visit(x,y,p,d){
+  if(Object.is(x,y))return;
+  requireValue(d<48&&diffs.length<1500&&p.length<2048,'Use a smaller comparison with fewer nested values.');
+  if(x!==null&&y!==null&&typeof x==='object'&&typeof y==='object'&&Array.isArray(x)===Array.isArray(y)){
+   for(const key of new Set([...Object.keys(x),...Object.keys(y)])){
+    visit(Object.hasOwn(x,key)?x[key]:undefined,Object.hasOwn(y,key)?y[key]:undefined,p+'/'+key.replaceAll('~','~0').replaceAll('/','~1'),d+1);
+   }
+  }else{
+   const type=x===undefined?'Added':y===undefined?'Removed':'Changed';
+   totals[type]++;
+   diffs.push(type+'   '+(p||'(root)')+'\n'+(x===undefined?'':'− '+JSON.stringify(x)+'\n')+(y===undefined?'':'+ '+JSON.stringify(y)+'\n'));
+  }
+ }
+ visit(parse(a),parse(b),'',0);
+ return [diffs.join('\n')||'No structural differences found.',totals,'Arrays are compared by position. Paths use JSON Pointer escaping.'];
+}
+function events(text){
+ const data=text.trim().startsWith('[')?parse(text):text.split('\n').filter(l=>l.trim()).map(parse);
+ requireValue(Array.isArray(data)&&data.length>0&&data.length<=3000,'Use 1–3,000 JSON events.');
+ const rows=data.map((r,i)=>{
+  requireValue(r&&typeof r==='object'&&!Array.isArray(r),'Each event must be an object.');
+  const stamp=String(r.timestamp??r._time??r.TimeGenerated??r.createdDateTime??r.time??'');
+  const instant=/^\d{10}(\d{3})?$/.test(stamp)?Number(stamp)*(stamp.length===10?1000:1):/^\d{4}-\d\d-\d\dT.*(?:Z|[+-]\d\d:\d\d)$/i.test(stamp)?Date.parse(stamp):NaN;
+  const time=Number.isFinite(instant)?new Date(instant).toISOString():null;
+  return {time,row:i+1,actor:r.actor??r.user??r.userPrincipalName??r.UserPrincipalName??'—',event:r.event??r.operationName??r.ActionType??r.EventID??'—',outcome:r.result??r.status?.errorCode??r.outcome??'—'};
+ });
+ rows.sort((a,b)=>(a.time||'~').localeCompare(b.time||'~'));
+ const missing=rows.filter(x=>!x.time).length;
+ const output=rows.map(r=>[r.time??'TIME UNKNOWN','row '+r.row,...[r.actor,r.event,r.outcome].map(x=>JSON.stringify(x))].join('   ·   ')).join('\n');
+ return [output,{'Events':rows.length,'Timed':rows.length-missing,'Unknown time':missing},'Times shown in UTC. Unknown times appear last. Row numbers refer to source records.'];
+}
+function guess(s){
+ const t=s.trim();
+ try{const x=JSON.parse(t);if(x&&typeof x==='object')return 'JSON'}catch{}
+ if(/^\d{10}(\d{3})?$/.test(t))return 'Possible epoch';
+ if(/^([a-fA-F\d]{2}){4,}$/.test(t))return 'Possible hex';
+ if(t.length>=12&&/^[\w+/=-]+$/.test(t))try{decode64(t);return 'Possible Base64'}catch{}
+ return 'Text';
+}
+async function analyze(task,s,other,plan){
+ checked(s);requireValue(s.length,'Paste a sample or choose Use example.');
+ if(task==='Compare')return compare(s,checked(other));
+ if(task==='Timeline')return events(s);
+ if(task==='Mask'){
+  const x=scrub(s);
+  return [x.result,{'Matches':x.total,'Unique values':x.distinct,'Characters':x.result.length},(x.summary||'No supported patterns found')+' · Check names, secrets, IPv6 and free text manually.'];
+ }
+ if(task==='Transform'){
+  const x=await compose(s,plan);
+  return [x,{'Steps run':plan.length,'Input bytes':sizeOf(s),'Output bytes':sizeOf(x)},'Each step consumes UTF-8 text. Only step names are saved in a plan.'];
+ }
+ const matches=scrub(s).total;
+ const type=guess(s);
+ const output=['Format estimate   '+type,'','SHA-256 of editor text',await fingerprint(s),'','Potential masking matches   '+matches,'','Suggested next step',matches?'Review Mask before sharing.':({'Possible Base64':'Try Decode Base64 in Transform.','Possible hex':'Try Hex to UTF-8 in Transform.','Possible epoch':'Try Unix time to UTC in Transform.',JSON:'Use Compare for a second version, or Transform to format JSON.'}[type]||'Choose Transform to clean or convert the text.')].join('\n');
+ return [output,{'UTF-8 bytes':sizeOf(s),'Lines':s.split('\n').length,'Mask matches':matches},'Format estimates are hints. A hash alone does not establish authenticity.'];
+}
+const pristine='<!doctype html>\n'+document.documentElement.outerHTML;
+const by=id=>document.getElementById(id);
+const examples={
+ Inspect:['Identify a format, count potential sensitive values and fingerprint the text.', 'Inspect text', 'connection=accepted\nsource=192.0.2.42\nuser=sam@example.test\nregion=lab-east'],
+ Transform:['Chain conversions and preview each stage without changing the source.', 'Run plan',encode64('{"request":"sample","items":[3,5,8],"status":"received"}')],
+ Mask:['Replace matching identifiers with consistent labels within this sample.', 'Mask values','09:00  sam@example.test   192.0.2.42   Sign-in\n09:02  dev@example.test   198.51.100.17   Review\n09:03  sam@example.test   192.0.2.42   Sign-out'],
+ Compare:['See which JSON fields were added, changed or removed. Use unique keys and quote long IDs.', 'Compare versions','{\n  "policy": "Demo",\n  "scope": "Pilot",\n  "days": 30,\n  "legacy": true\n}','{\n  "policy": "Demo",\n  "scope": "Lab",\n  "days": 14,\n  "reviewed": true\n}'],
+ Timeline:['Order JSON or JSON Lines events by timestamp, time, _time, createdDateTime or TimeGenerated.', 'Build timeline','{"time":"2026-11-02T09:03:00-05:00","actor":"Lee","event":"Review"}\n{"time":"2026-11-02T14:01:00Z","actor":"Ari","event":"Import"}\n{"actor":"Lee","event":"Note"}']
+};
+let task='Inspect',plan=['Decode Base64','Format JSON'],revision=0,last=null;
+const drafts=new Map();
+function button(parent,title,action){
+ const el=document.createElement('button');el.textContent=title;el.onclick=action;parent.append(el);return el;
+}
+function message(t,bad=false){by('status').textContent=t;by('status').className=bad?'bad':''}
+function reset(){
+ revision++;last=null;by('stats').replaceChildren();by('answer').textContent='Run the selected task to see a result.';
+ by('bytes').textContent=sizeOf(by('source').value).toLocaleString()+' bytes';by('foot').textContent='No active result';
+ for(const key of ['advance','copy','save'])by(key).disabled=true;
+ message('Input stays in this tab. Use non-sensitive data.');
+}
+function renderPlan(){
+ by('sequence').replaceChildren();
+ plan.forEach((n,i)=>button(by('sequence'),(i+1)+' · '+n,()=>run(i+1)));
+ by('undo').disabled=!plan.length;by('savePlan').disabled=!plan.length;by('append').disabled=plan.length>=12;
+}
+function choose(name){
+ if(by('source').dataset.ready)drafts.set(task,[by('source').value,by('other').value]);
+ task=name;
+ for(const b of by('tasks').children)b.setAttribute('aria-pressed',String(b.textContent===task));
+ by('hint').textContent=examples[task][0];by('execute').textContent=examples[task][1];
+ by('pair').hidden=task!=='Compare';by('flow').hidden=task!=='Transform';
+ by('inputLabel').textContent=task==='Compare'?'Original JSON':'Source';
+ const [s,r]=drafts.get(task)||examples[task].slice(2);
+ by('source').value=s;by('other').value=r||'';by('source').dataset.ready='yes';reset();renderPlan();
+ if(!drafts.has(task))run();
+}
+async function run(n=plan.length){
+ reset();const id=revision;
+ try{
+  const [result,counters,hint]=await analyze(task,by('source').value,by('other').value,plan.slice(0,n));
+  if(id!==revision)return;
+  requireValue(sizeOf(result)<=1048576,'Output exceeds 1 MiB. Split the sample.');
+  by('answer').textContent=result||'(Empty text)';last=result;
+  by('foot').textContent=sizeOf(result).toLocaleString()+' bytes'+(task==='Transform'?' · Through step '+n:'');
+  for(const [k,v] of Object.entries(counters)){
+   const card=document.createElement('div');card.className='metric';
+   const label=document.createElement('small');label.textContent=k.toUpperCase();
+   const value=document.createElement('strong');value.textContent=v.toLocaleString();
+   card.append(label,value);by('stats').append(card);
+  }
+  for(const key of ['copy','save','advance'])by(key).disabled=false;
+  message(hint);
+ }catch(e){if(id===revision){message(e.message,true);by('answer').textContent='No result. Check the input and try again.'}}
+}
+function saveAs(name,text,mime='text/plain'){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:mime+';charset=utf-8'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),15000);
+}
+async function loadText(file,isPlan){
+ if(!file)return;
+ const id=revision;
+ try{
+  requireValue(file.size<=(isPlan?2048:limit),'File too large. Use ≤256 KiB of text or ≤2 KiB for a plan.');
+  const s=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+  if(id!==revision)return;
+  requireValue(!s.includes('\0'),'Use UTF-8 text without null bytes.');
+  if(isPlan){
+   const p=parse(s);requireValue(p?.format==='vidrarch-lens-1'&&validPlan(p.actions)&&p.actions.length,'Unsupported plan. Only Data Lens transformation names are allowed.');
+   plan=p.actions;renderPlan();reset();message('Plan loaded. Review the steps before running.');
+  }else{by('source').value=s;reset();message('File opened as text. Line endings may be normalized.')}
+ }catch(e){message(e.message,true)}
+}
+for(const name of Object.keys(examples))button(by('tasks'),name,()=>choose(name));
+for(const name of steps.keys())by('choice').add(new Option(name,name));
+by('execute').onclick=()=>run();
+by('source').oninput=by('other').oninput=reset;
+by('example').onclick=()=>{
+ if((by('source').value||by('other').value)&&!confirm('Replace this task’s input with a synthetic example?'))return;
+ by('source').value=examples[task][2];by('other').value=examples[task][3]||'';
+ if(task==='Transform'){plan=['Decode Base64','Format JSON'];renderPlan()}
+ run();
+};
+by('clear').onclick=()=>{by('source').value='';by('other').value='';reset()};
+by('advance').onclick=()=>{
+ if(last===null)return;
+ if(sizeOf(last)>limit)return message('Result is too large to reuse.',true);
+ if(!confirm('Replace the current source with the displayed result?'))return;
+ by('source').value=last;reset();
+};
+by('copy').onclick=async()=>{try{await navigator.clipboard.writeText(last);message('Copied to the system clipboard.')}catch{message('Select the result text and copy it manually.',true)}};
+by('save').onclick=()=>saveAs('lens-result.txt',last);
+by('offline').onclick=()=>saveAs('VIDRARCH-Data-Lens.html',pristine,'text/html');
+by('savePlan').onclick=()=>saveAs('lens-plan.json',show({format:'vidrarch-lens-1',actions:plan}),'application/json');
+by('append').onclick=()=>{if(plan.length<12)plan.push(by('choice').value);renderPlan();reset()};
+by('undo').onclick=()=>{plan.pop();renderPlan();reset()};
+for(const [control,input] of [['read','pick'],['loadPlan','planFile']]){
+ by(control).onclick=()=>by(input).click();
+ by(input).onchange=e=>{loadText(e.target.files[0],input==='planFile');e.target.value=''};
+}
+window.ondragover=e=>e.preventDefault();
+window.ondrop=e=>{e.preventDefault();loadText(e.dataTransfer.files[0],false)};
+choose('Inspect');
+</script>
+</body></html>
