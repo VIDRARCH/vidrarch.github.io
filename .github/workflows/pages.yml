@@ -1,4 +1,4 @@
-name: Deploy VIDRARCH to GitHub Pages
+name: Validate portfolio and optionally deploy
 
 on:
   push:
@@ -31,18 +31,23 @@ jobs:
 
       - name: Check JavaScript syntax
         run: |
+          node --check lab.js
           node --check app.js
           node --check site.config.js
 
+      # Normal publication uses GitHub Pages from main at the repository root.
       - name: Configure GitHub Pages
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/configure-pages@v6
 
       - name: Upload Pages artifact
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-pages-artifact@v5
         with:
           path: "."
 
   deploy:
+    if: github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: ubuntu-latest
 
