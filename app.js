@@ -163,8 +163,8 @@
     }
     if (shortcut) shortcut.textContent = recruiter ? 'Return to Engineering View' : 'Switch to Recruiter View';
     document.title = recruiter
-      ? `${cfg.realName || 'Ricardo Frontera'} | Security Systems Engineering`
-      : `${cfg.callsign || 'VIDRARCH'} // Security Systems Engineering`;
+      ? `${cfg.realName || 'Ricardo Frontera'} | ${cfg.professionalTitle || 'Security Systems Engineer'} | Recruiter View`
+      : `${cfg.realName || 'Ricardo Frontera'} | ${cfg.professionalTitle || 'Security Systems Engineer'} | ${cfg.callsign || 'VIDRARCH'}`;
 
     if (updateUrl) {
       const url = new URL(window.location.href);
