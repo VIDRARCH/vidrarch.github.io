@@ -44,7 +44,7 @@ def main() -> int:
         if not (ROOT / rel).exists():
             errors.append(f'missing required file: {rel}')
 
-    for html in [ROOT/'index.html', ROOT/'recruiter.html', ROOT/'404.html']:
+    for html in [ROOT/'index.html', ROOT/'recruiter.html', ROOT/'404.html', ROOT/'lab.html']:
         if not html.exists():
             continue
         parser = LinkParser()

@@ -1,0 +1,13 @@
+name: Lab browser tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m venv /tmp/lab && /tmp/lab/bin/pip install playwright && /tmp/lab/bin/playwright install chromium
+      - run: /tmp/lab/bin/python lab-test.py
