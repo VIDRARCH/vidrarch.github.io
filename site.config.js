@@ -2,6 +2,7 @@ window.VIDRARCH_CONFIG = {
   callsign: "VIDRARCH",
   realName: "Ricardo Frontera",
   currentTitle: "Junior Security Systems Engineer — IT Security",
+  professionalTitle: "Security Systems Engineer",
   professionalBrand: "Security Systems Engineering",
   location: "Greater Orlando, Florida",
   linkedin: "https://www.linkedin.com/in/ricardo-frontera-9a234610",
