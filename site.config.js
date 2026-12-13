@@ -8,8 +8,6 @@ window.VIDRARCH_CONFIG = {
   githubHandle: "vidrarch",
   github: "https://github.com/vidrarch",
   siteUrl: "https://vidrarch.github.io",
-  emailUser: "ricardofrontera",
-  emailDomain: "gmail.com",
   resumeUrl: "",
   availabilityLine: "Open to conversations about Security Systems Engineering, Security Engineering, Detection Engineering, and security architecture opportunities."
 };
