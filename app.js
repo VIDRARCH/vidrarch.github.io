@@ -172,7 +172,7 @@
       else url.searchParams.delete('view');
       history.replaceState({}, '', url);
     }
-    sessionStorage.setItem('vidrarch-view', recruiter ? 'recruiter' : 'engineering');
+    try { sessionStorage.setItem('vidrarch-view', recruiter ? 'recruiter' : 'engineering'); } catch { /* Storage is optional. */ }
   }
 
   function initView() {
@@ -184,15 +184,7 @@
   function initBoot() {
     const boot = qs('#boot');
     if (!boot) return;
-    const recruiter = document.body.classList.contains('recruiter-mode');
-    const seen = sessionStorage.getItem('vidrarch-booted');
-    if (prefersReducedMotion || recruiter || seen) {
-      boot.remove();
-      return;
-    }
-    sessionStorage.setItem('vidrarch-booted', '1');
-    window.setTimeout(() => boot.classList.add('hidden'), 1650);
-    window.setTimeout(() => boot.remove(), 2250);
+    boot.remove();
   }
 
   function renderCase(caseId) {
@@ -257,26 +249,19 @@
     shortcut?.addEventListener('click', toggleView);
 
     qs('#copySummary')?.addEventListener('click', async e => {
+      const button = e.currentTarget;
       const summary = qs('#recruiterSummary')?.textContent.trim() || '';
       try {
         await navigator.clipboard.writeText(summary);
-        const old = e.currentTarget.textContent;
-        e.currentTarget.textContent = 'Copied';
-        setTimeout(() => e.currentTarget.textContent = old, 1500);
+        const old = button.textContent;
+        button.textContent = 'Copied';
+        setTimeout(() => button.textContent = old, 1500);
       } catch {
         window.prompt('Copy recruiter summary:', summary);
       }
     });
     qs('#printPortfolio')?.addEventListener('click', () => window.print());
-    qs('#emailReveal')?.addEventListener('click', e => {
-      const email = `${cfg.emailUser || ''}@${cfg.emailDomain || ''}`;
-      if (!cfg.emailUser || !cfg.emailDomain) return;
-      const a = document.createElement('a');
-      a.className = 'btn btn-ghost';
-      a.href = `mailto:${email}`;
-      a.textContent = email;
-      e.currentTarget.replaceWith(a);
-    });
+
   }
 
   function initCommandPalette() {

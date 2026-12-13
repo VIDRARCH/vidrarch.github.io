@@ -311,3 +311,55 @@ body.recruiter-mode footer{border-color:#dbe3e2;color:#72807e}body.recruiter-mod
 }
 
 .tm-mark{font-size:.44em;vertical-align:super;margin-left:.08em;color:var(--gold);letter-spacing:0}
+
+/* Professional portfolio refinement: brand-led, readable, responsive. */
+@media screen {
+.portfolio-page{--bg:#0a1420;--bg-2:#101e2b;--panel:#132332;--line:rgba(160,188,210,.19);--line-strong:rgba(160,188,210,.34);--muted:#b1c0cd;--gold:#dfb97c;--cyan:#93dedc;background:radial-gradient(ellipse at 80% 0%,#193047 0%,transparent 42%),linear-gradient(180deg,#0a1420,#0c1926 55%,#0a1420)}
+.portfolio-page .boot{display:none}
+.portfolio-page .site-header{background:rgba(10,20,32,.94);gap:18px}
+.portfolio-page .master-brand{padding-top:24px}
+.portfolio-page .master-brand img{box-shadow:0 16px 40px rgba(0,0,0,.22)}
+.portfolio-page .hero{gap:clamp(24px,4vw,64px);padding:36px 0 56px;align-items:center}
+.portfolio-page .hero h1{font-size:clamp(3rem,5.6vw,6.2rem);line-height:.94;letter-spacing:-.055em;margin-bottom:22px}
+.portfolio-page .hero h1 span{color:var(--cyan);-webkit-text-stroke:0;text-shadow:none}
+.portfolio-page .hero-code{color:#aabac7}
+.portfolio-page .hero-sub,.portfolio-page .public-safety-note p{color:var(--muted)}
+.portfolio-page .hero-console{background:linear-gradient(155deg,#172c3c,#0d1b28)}
+.portfolio-page .metric-band{background:#111f2c}
+.portfolio-page .metric-band span,.portfolio-page .capability p,.portfolio-page .principle-flow p,.portfolio-page .timeline time{color:#b1c0cd}
+.portfolio-page section.shell:not(.hero):not(.master-brand){padding:76px 0;scroll-margin-top:100px}
+.portfolio-page .section-heading{margin-bottom:30px}
+.portfolio-page .section-heading h2{font-size:clamp(2rem,3.8vw,3.55rem);line-height:1.12}
+.portfolio-page .mission-grid article,.portfolio-page .capability,.portfolio-page .case-card,.portfolio-page .contact-panel{background:linear-gradient(145deg,#142635,#101e2b);border-color:var(--line)}
+.portfolio-page .mission-grid article{min-height:0;padding:25px}
+.portfolio-page .mission-grid h3{margin:30px 0 8px}
+.portfolio-page .case-card{min-height:280px}
+.portfolio-page .btn{min-height:44px}
+.portfolio-page :focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.portfolio-page [hidden]{display:none!important}
+.portfolio-page .case-open{min-height:44px}
+.portfolio-page .contact-actions{min-width:0}
+.portfolio-page.recruiter-mode{background:#f5f7f7;--muted:#526160;--cyan:#24635e;--gold:#876629}
+.portfolio-page.recruiter-mode .site-header{background:rgba(255,255,255,.96)}
+.portfolio-page.recruiter-mode .metric-band,.portfolio-page.recruiter-mode .mission-grid article,.portfolio-page.recruiter-mode .capability,.portfolio-page.recruiter-mode .case-card,.portfolio-page.recruiter-mode .contact-panel{background:#fff;border-color:#dce4e3}
+.portfolio-page.recruiter-mode .metric-band span,.portfolio-page.recruiter-mode .capability p,.portfolio-page.recruiter-mode .principle-flow p,.portfolio-page.recruiter-mode .timeline time{color:#526160}
+}
+@media screen and (max-width:1100px){
+.portfolio-page .site-header{height:auto;min-height:66px;flex-wrap:wrap;padding:12px}
+.portfolio-page .main-nav{display:flex;order:3;width:100%;margin:0;gap:18px;overflow-x:auto;padding:6px 0 10px}
+.portfolio-page .main-nav a{flex:none}
+.portfolio-page .header-actions{margin-left:auto}
+.portfolio-page section.shell:not(.hero):not(.master-brand){scroll-margin-top:135px}
+}
+@media screen and (max-width:600px){
+.portfolio-page .hero h1{font-size:clamp(2.8rem,11vw,4.2rem)}
+.portfolio-page .site-header{position:relative;top:auto;gap:10px}
+.portfolio-page .header-actions{flex-wrap:wrap;gap:5px;margin-left:0}
+.portfolio-page .main-nav{gap:14px}
+.portfolio-page .hero{padding-top:26px}
+.portfolio-page section.shell:not(.hero):not(.master-brand){padding:50px 0;scroll-margin-top:16px}
+.portfolio-page .metric-band div{padding:16px 10px}
+.portfolio-page .metric-band strong{font-size:1.25rem}
+.portfolio-page .console-head{font-size:.56rem;letter-spacing:.04em;gap:8px}
+.portfolio-page .identity-card{max-width:100%}
+}
