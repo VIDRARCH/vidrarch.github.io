@@ -1,5 +1,9 @@
 # VIDRARCH™ // Security Systems Engineering
 
+**Professional portfolio: Ricardo Frontera | Security Systems Engineer**
+
+Cybersecurity Architecture · Enterprise Engineering · Operational Resilience
+
 **Architect. Defend. Endure.**  
 **Strength without noise. Proof through engineering.**
 
