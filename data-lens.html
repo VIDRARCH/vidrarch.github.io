@@ -31,7 +31,7 @@ SOFTWARE.
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Free browser tools for JSON, Base64, CSV, text comparison, image resizing, checksums and more. Chain operations locally or work offline.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-TX5q1PShwJOffcWCjSKJmfdQ3fPg5EovZpRH1VCzd2w='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-pJTF8Xyi2scI2KX68nLTSp5oINOo72/aNvIoYIFnMdY='; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <title>Data Lens · Free online converters, formatters and image tools | VIDRARCH</title>
 <style>
@@ -107,7 +107,7 @@ input:not([type=file]){background:#071416;border:1px solid #446364;color:var(--l
 @media(max-width:600px){#finder #search,#finder #choice{grid-column:span 3}#finder #group{grid-column:span 3}#finder button{padding:6px 2px;font-size:13px}nav button{flex-basis:28%}#intro p{font-size:14px}#flow .controls button{font-size:12px;padding:6px}#flow .line{gap:6px}}
 </style></head>
 <body spellcheck="false">
-<header><div class="controls"><a href="index.html" class="brand">VIDRARCH</a><span class="gold mono">//</span><a href="lens/">Tool directory</a></div><div class="controls"><span class="mono"><em>●</em> NO AUTOSAVE</span><button id="wipe">Clear all</button><button id="offline">Save offline copy</button></div></header>
+<header><div class="controls"><a target="_top" href="index.html" class="brand">VIDRARCH</a><span class="gold mono">//</span><a target="_top" href="lens/">Tool directory</a></div><div class="controls"><span class="mono"><em>●</em> NO AUTOSAVE</span><button id="wipe">Clear all</button><button id="offline">Save offline copy</button></div></header>
 <main><div class="hero"><div><small class="gold">VIDRARCH &nbsp; / &nbsp; 166 TOOLS</small><h1>Data <em>Lens.</em></h1><p>Decode text, reshape data and convert images in your browser. No sign-in or uploads.</p></div>
 <svg viewBox="0 0 320 112" aria-hidden="true"><defs><pattern id="ticks" width="12" height="18" patternUnits="userSpaceOnUse"><path d="M2 3v10" stroke="#527c78"/></pattern></defs><rect y="16" width="320" height="80" fill="url(#ticks)"/><path d="M0 57H75L104 26L147 83L195 24L224 57H320" fill="none" stroke="#7fe7dc" stroke-width="2"/><circle cx="147" cy="56" r="49" stroke="#e6bc71" stroke-width="2" fill="#103638" fill-opacity=".55"/><path d="M182 90l20 20" stroke="#e6bc71" stroke-width="5"/><circle cx="147" cy="83" r="5" fill="#e6bc71"/></svg></div>
 <nav id="tasks" aria-label="Choose a task"></nav>
@@ -164,9 +164,9 @@ input:not([type=file]){background:#071416;border:1px solid #446364;color:var(--l
 <p>The text editor reads up to 256 KiB of UTF-8 text per source. It processes data in this tab, without analytics or automatic storage. Hosting requests still reach GitHub Pages. For disconnected use, save the offline copy and open it in a current browser.</p>
 <p>Use synthetic or approved non-sensitive samples. Masking can miss secrets and identifying details. Inspect every result before copying it. Clipboard, downloads, browser extensions and session recovery are outside the tool’s control. Editor hashes apply to editor text after newline normalization, not original file bytes.</p>
 <p>Image downloads save the visible output to your device. Only click through to external sites when you intend to leave the tool. The offline copy always starts with synthetic examples. No inputs or results are embedded.</p></details>
-<details><summary>Design credits and code license</summary><p>Data Lens is an independent VIDRARCH project. GCHQ’s <a href="https://gchq.github.io/CyberChef/" rel="noreferrer">CyberChef</a> inspired the general idea of composing data transformations in a browser. No affiliation or endorsement is implied. This implementation uses native browser APIs and its own interface, examples and source code.</p><p>Reusable code is covered by the portfolio’s <a href="https://github.com/VIDRARCH/vidrarch.github.io/blob/main/LICENSE-CODE">MIT license</a>. VIDRARCH branding is separate. The license text is included in the HTML source.</p></details>
+<details><summary>Design credits and code license</summary><p>Data Lens is an independent VIDRARCH project. GCHQ’s <a target="_top" href="https://gchq.github.io/CyberChef/" rel="noreferrer">CyberChef</a> inspired the general idea of composing data transformations in a browser. No affiliation or endorsement is implied. This implementation uses native browser APIs and its own interface, examples and source code.</p><p>Reusable code is covered by the portfolio’s <a target="_top" href="https://github.com/VIDRARCH/vidrarch.github.io/blob/main/LICENSE-CODE">MIT license</a>. VIDRARCH branding is separate. The license text is included in the HTML source.</p></details>
 <noscript>This tool needs JavaScript to process data locally.</noscript></main>
-<footer><span>Ricardo Frontera · Independent project</span><a href="lab.html">Return to lab</a></footer>
+<footer><span>Ricardo Frontera · Independent project</span><a target="_top" href="lab.html">Return to lab</a></footer>
 <script>'use strict';
 // Data Lens. All processing takes place in this document.
 const limit=262144;
@@ -589,8 +589,8 @@ const examples={
  Diff:['Compare plain text by line position. Insertions shift later lines.', 'Compare text','Ocean\nSunrise\nBeach','Ocean\nMoonlight\nBeach\nBay'],
  Inspect:['Identify a format, count potential sensitive values and fingerprint the text.', 'Inspect text', 'connection=accepted\nsource=192.0.2.42\nuser=sam@example.test\nregion=lab-east'],
  Transform:['Run tool replaces your steps. Add step builds a chain. Load demo replaces input.', 'Run plan',encode64('{"request":"sample","items":[3,5,8],"status":"received"}')],
- Mask:['Replace matching identifiers with consistent labels within this sample.', 'Mask values','09:00  sam@example.test   192.0.2.42   Sign-in\n09:02  dev@example.test   198.51.100.17   Review\n09:03  sam@example.test   192.0.2.42   Sign-out'],
- Compare:['See which JSON fields were added, changed or removed. Use unique keys and quote long IDs.', 'Compare versions','{\n  "policy": "Demo",\n  "scope": "Pilot",\n  "days": 30,\n  "legacy": true\n}','{\n  "policy": "Demo",\n  "scope": "Lab",\n  "days": 14,\n  "reviewed": true\n}'],
+ Mask:['Replace matching identifiers with consistent labels within this sample.', 'Mask values','09:00  sam@example.test   192.0.2.42   Sketch\n09:02  dev@example.test   198.51.100.17   Review\n09:03  sam@example.test   192.0.2.42   Paint'],
+ Compare:['See which JSON fields were added, changed or removed. Use unique keys and quote long IDs.', 'Compare versions','{\n  "book": "Ocean",\n  "edition": "First",\n  "days": 30,\n  "legacy": true\n}','{\n  "book": "Ocean",\n  "edition": "Second",\n  "days": 14,\n  "reviewed": true\n}'],
  Timeline:['Order JSON or JSON Lines events by timestamp, time, _time, createdDateTime or TimeGenerated.', 'Build timeline','{"time":"2026-11-02T09:03:00-05:00","actor":"Lee","event":"Review"}\n{"time":"2026-11-02T14:01:00Z","actor":"Ari","event":"Import"}\n{"actor":"Lee","event":"Note"}']
 };
 let task='Inspect',plan=['Decode Base64','Format JSON'],revision=0,last=null;
@@ -865,7 +865,9 @@ by('search').onkeydown=e=>{if(e.key==='Enter')by('apply').click()};
 function preset(actions,demo){
  if(!validPlan(actions)||!actions.length)return;
  if(task!=='Transform')choose('Transform');
- plan=actions;renderPlan();
+ plan=actions;
+ if(demo){by('search').value=by('group').value='';search();by('choice').value=plan[0]}
+ renderPlan();
  if(demo)by('source').value=catalog.get(actions[0]).example;
  run();
 }

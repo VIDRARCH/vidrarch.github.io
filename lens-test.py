@@ -101,3 +101,28 @@ with sync_playwright() as pw:
         print(width,'passed')
         page.close()
     browser.close()
+
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from threading import Thread
+server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
+Thread(target=server.serve_forever,daemon=True).start()
+base='http://127.0.0.1:'+str(server.server_port)
+with sync_playwright() as pw:
+    browser=pw.chromium.launch()
+    page=browser.new_page(viewport={'width':375,'height':850})
+    page.set_default_timeout(5000)
+    page.goto(base+'/lens/')
+    assert page.locator('article').count()==9
+    for slug,tool in [('base64','Decode Base64'),('json-formatter','Format JSON'),('hash-generator','SHA-256'),('uuid-generator','UUID v4'),('csv-to-json','CSV to JSON'),('timestamp-converter','Unix time to UTC'),('text-diff','Diff'),('image','Image'),('verify','Verify')]:
+        page.goto(base+'/lens/'+slug+'/')
+        app=page.frame_locator('iframe')
+        if tool in ['Image','Verify','Diff']:
+            expect(app.get_by_role('button',name=tool,exact=True)).to_have_attribute('aria-pressed','true')
+        else:
+            expect(app.locator('#choice')).to_have_value(tool)
+            expect(app.locator('#copy')).to_be_enabled()
+        assert page.evaluate('document.documentElement.scrollWidth')<=375
+    page.goto(base+'/data-lens.html#plan=%5B%22Uppercase%22%5D')
+    expect(page.locator('#answer')).to_have_text('BLUE SKY 42')
+    browser.close()
+server.shutdown()
