@@ -121,13 +121,13 @@ with sync_playwright() as pw:
             box=item.bounding_box()
             assert box['x']+box['width']<=width and box['y']<300,box
         page.locator('header a[href="lens/"]').click()
-        assert page.locator('article').count()==9
+        assert page.locator('article').count()==12
         page.fill('#lookup','photo')
         expect(page.locator('article:visible')).to_have_count(1)
         page.fill('#lookup','uppercase')
         page.get_by_role('link',name='Uppercase',exact=True).click()
         expect(page.locator('#result')).to_have_text('BLUE SKY 42')
-        for slug,phrase in [('base64','Hello'),('json-formatter','Ocean'),('hash-generator','ba7816bf'),('uuid-generator','-'),('csv-to-json','pear'),('timestamp-converter','2023-11-14'),('text-diff','Meet at 4'),('image','pixels'),('verify','ba7816bf')]:
+        for slug,phrase in [('units','107.6'),('clean-link','?id=7#reviews'),('writing','afternoon'),('base64','Hello'),('json-formatter','Ocean'),('hash-generator','ba7816bf'),('uuid-generator','-'),('csv-to-json','pear'),('timestamp-converter','2023-11-14'),('text-diff','Meet at 4'),('image','pixels'),('verify','ba7816bf')]:
             page.goto(base+'/lens/')
             page.locator('.cards a[href="'+slug+'/"]').click()
             if slug in ['image','verify']:
@@ -135,6 +135,32 @@ with sync_playwright() as pw:
             page.click('#run' if slug in ['image','verify','uuid-generator'] else '#demo')
             expect(page.locator('#notice' if slug=='image' else '#result')).to_contain_text(phrase)
             assert page.evaluate('document.documentElement.scrollWidth')<=width,slug
+            if slug=='text-diff':
+                page.fill('#input','one\ntwo\nthree')
+                page.fill('#other','one\nextra\ntwo\nthree')
+                page.click('#run')
+                expect(page.locator('#notice')).to_contain_text('1 added · 0 removed')
+                expect(page.locator('.plus')).to_have_count(1)
+            if slug=='csv-to-json':
+                expect(page.locator('#preview td').first).to_have_text('pear')
+                page.click('#swap')
+                expect(page.locator('#result')).to_contain_text('"pear"')
+            if slug=='base64':
+                page.click('#swap')
+                expect(page.locator('#result')).to_have_text('SGVsbG8=')
+            if slug=='image':
+                expect(page.locator('#notice')).to_contain_text('KiB')
+                with page.expect_download() as saved:
+                    page.click('#download')
+                assert saved.value.path().read_bytes().startswith(b'\xff\xd8')
+            if slug=='writing':
+                expect(page.locator('#meter')).to_contain_text('3 words')
+                page.click('#clear')
+                page.set_input_files('#import',{'name':'test.txt','mimeType':'text/plain','buffer':b'test notes'})
+                expect(page.locator('#meter')).to_contain_text('2 words')
+            if slug=='units':
+                page.click('#swap')
+                expect(page.locator('#result')).to_have_text('42')
             page.click('#clear')
             expect(page.locator('#out')).to_be_hidden()
         page.goto(base+'/data-lens.html#plan=%5B%22Uppercase%22%5D')
