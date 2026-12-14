@@ -30,7 +30,7 @@ SOFTWARE.
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-z08ta58UVOmZOmPuljJHVE8ZBO2jlKjvdKP/Qbe2j1w='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-mbk+EN0jEG/hyPjXxLczWXuN3k5SmlFHsyB0PzaB+pA='; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <title>Data Lens · VIDRARCH Engineering Lab</title>
 <style>
@@ -73,26 +73,82 @@ details{margin:22px 0;border-top:1px solid var(--edge);padding-top:18px}
 footer{border-top:1px solid var(--edge);font-size:14px;margin-top:30px}
 [hidden]{display:none!important}
 @media(max-width:800px){.hero,.grid{grid-template-columns:1fr}.hero{margin:25px 0 15px}svg{display:none}article,.trail{padding:13px}nav button{flex-basis:29%;padding:9px 4px;font-size:13px}#source,#answer{height:220px;min-height:175px}button,select{padding:9px 10px}.controls{gap:6px}.metric small{font-size:10px}header{gap:8px}h2{font-size:18px}}
+body{background:radial-gradient(ellipse at 78% 0%,#113335,transparent 45%),var(--ink)}
+header{padding:13px 0}.hero{margin:23px 0 20px;grid-template-columns:1fr 270px}h1{font-size:clamp(40px,5vw,64px)}.hero p{margin-bottom:0}nav button{padding:10px 8px}button{min-height:37px}#wipe{border-color:#916f40;color:var(--gold)}#privacyline{padding:9px 0;color:var(--soft);font-size:13px}
+.datahead{gap:8px}.datahead details,.records details{margin:6px 0 0;padding-top:10px}
+#reviewStatus,#verdict{padding:10px 0;color:var(--mint);overflow-wrap:anywhere}#reviewStatus.bad,#verdict.bad{color:#ffbda4}
+.mapping,.metrics,.filters,.dash{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.mapping label{display:grid;gap:6px;font-size:14px;min-width:0;margin-top:12px}
+.mapping select{width:100%}.metrics{grid-template-columns:repeat(5,minmax(0,1fr));margin:3px 0 15px}
+.metrics div{background:linear-gradient(120deg,#12282c,#0d1b1f);border:1px solid var(--edge);border-radius:12px;padding:12px 17px}
+.metrics strong{font-size:29px;letter-spacing:-.04em}.metrics div:first-child strong{color:var(--mint)}.metrics div:nth-child(2) strong{color:var(--gold)}
+.dash{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);margin-bottom:14px}
+.hist{display:flex;align-items:flex-end;gap:4px;height:122px;border-bottom:1px solid #476363;margin:12px 0 5px;background:repeating-linear-gradient(0deg,transparent 0 29px,#1a3337 29px 30px)}
+.hist>div{flex:1;background:linear-gradient(#80e7da,#367971);min-width:1px;border-radius:3px 3px 0 0;display:flex;align-items:flex-end}.hist i{display:block;width:100%;background:var(--gold)}
+#facets{display:grid;gap:5px;margin-top:12px}#facets button{display:flex;min-width:0;width:100%;justify-content:space-between;gap:12px;align-items:center;text-align:left;background:linear-gradient(90deg,#1c4948 var(--width),#102124 var(--width));border:none;padding:5px 10px;min-height:30px}
+#facets span,.cell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#facets button:hover{outline:1px solid var(--mint)}
+.filters{grid-template-columns:minmax(0,1fr) auto auto auto;margin:14px 0}.filters input{min-width:0}#picked button{max-width:100%;overflow-wrap:anywhere;color:var(--mint)}
+#tablewrap{overflow:auto;max-height:510px;margin:10px 0 16px}table{border-collapse:collapse;text-align:left;font-size:13px;width:100%;font-variant-numeric:tabular-nums}
+td,th{padding:9px;white-space:nowrap;border-bottom:1px solid var(--edge);max-width:250px;text-overflow:ellipsis;overflow:hidden}th{position:sticky;top:0;background:#142c31;color:#b5cccc;z-index:1}
+tr:hover{background:#14282b}.cell{min-height:28px;padding:0;background:none;color:var(--mint);border:0;border-radius:0;font:inherit;max-width:180px}.cell:hover{text-decoration:underline}td[data-state="Failure"]{color:var(--gold)}
+#expected{width:100%;margin-top:8px}#actual,#recordDetail{max-height:310px;resize:none}#paste{max-height:230px}
+.records p,.datahead p{font-size:14px}.templates{margin:10px 0 0}#sequence button.current{box-shadow:inset 0 -2px var(--mint)}
+@media(max-width:900px){nav button{flex-basis:21%}.filters{grid-template-columns:1fr 1fr}.dash{grid-template-columns:1fr}.metrics{gap:6px}.metrics div{padding:9px}.metrics small{font-size:11px}.mapping{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero svg{display:none}}
+@media(max-width:600px){.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metrics div strong{font-size:23px}.filters input{grid-column:1/-1}nav button{flex-basis:29%}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters select{min-width:0}.mapping{grid-template-columns:1fr}header .controls{gap:5px}.brand{font-size:15px}header .mono{font-size:10px}#privacyline{font-size:12px}.datahead .controls button{flex:1;padding:6px;font-size:12px}.metrics small{letter-spacing:0}#span{white-space:normal}#facets{grid-template-columns:minmax(0,1fr)}}
+input:not([type=file]){background:#071416;border:1px solid #446364;color:var(--light);padding:10px;border-radius:8px;font:inherit}
+.metrics small{display:block}#facets{grid-template-columns:minmax(0,1fr)}article,.controls,select,.line{min-width:0;max-width:100%}#recordDetail,#actual{height:auto;min-height:60px;overflow-wrap:anywhere;white-space:pre-wrap}#review{overflow-wrap:anywhere}#tablewrap{width:100%}
 </style></head>
 <body spellcheck="false">
-<header><div class="controls"><a href="lab.html" class="brand">VIDRARCH</a><span class="gold mono">//</span><a href="lab.html">Engineering lab</a></div><div class="controls"><span class="mono"><em>●</em> LOCAL PROCESSING</span><button id="offline">Save offline copy</button></div></header>
-<main><div class="hero"><div><small class="gold">PUBLIC TOOL &nbsp; / &nbsp; 01</small><h1>Data <em>Lens.</em></h1><p>Make sense of an export, compare two versions or prepare a sample for sharing. Start with the example or bring your own non-sensitive text.</p></div>
+<header><div class="controls"><a href="lab.html" class="brand">VIDRARCH</a><span class="gold mono">//</span><a href="lab.html">Engineering lab</a></div><div class="controls"><span class="mono"><em>●</em> NO AUTOSAVE</span><button id="wipe">Clear all</button><button id="offline">Save offline copy</button></div></header>
+<main><div class="hero"><div><small class="gold">SECURITY ENGINEERING &nbsp; / &nbsp; 2026–27</small><h1>Data <em>Lens.</em></h1><p>Follow an account across events, check a file or compare policy changes. Try a built-in example.</p></div>
 <svg viewBox="0 0 320 112" aria-hidden="true"><defs><pattern id="ticks" width="12" height="18" patternUnits="userSpaceOnUse"><path d="M2 3v10" stroke="#527c78"/></pattern></defs><rect y="16" width="320" height="80" fill="url(#ticks)"/><path d="M0 57H75L104 26L147 83L195 24L224 57H320" fill="none" stroke="#7fe7dc" stroke-width="2"/><circle cx="147" cy="56" r="49" stroke="#e6bc71" stroke-width="2" fill="#103638" fill-opacity=".55"/><path d="M182 90l20 20" stroke="#e6bc71" stroke-width="5"/><circle cx="147" cy="83" r="5" fill="#e6bc71"/></svg></div>
 <nav id="tasks" aria-label="Choose a task"></nav>
-<div class="line" id="intro"><p id="hint"></p><button id="example">Use example</button></div>
+<div id="privacyline">Local processing · Keep work data and secrets out. Switching tasks clears inputs. Idle reset after 15 minutes.</div><section id="review" hidden>
+ <article class="datahead">
+  <div class="line"><h2>Event explorer</h2><div class="controls"><button id="demoEntra">Entra sample</button><button id="demoSplunk">Splunk sample</button><button id="demoDefender">Defender sample</button><button id="readLogs" class="primary">Open export</button><input hidden type="file" id="logFile" accept=".csv,.tsv,.json,.jsonl,.ndjson,.txt,.log"></div></div>
+  <div class="line"><small id="origin"></small><button id="pasteBtn">Paste records</button></div>
+  <div id="pasteBox" hidden><label for="paste">CSV, TSV, JSON or JSON Lines · up to 2 MiB</label><textarea id="paste" rows="5" autocomplete="off"></textarea><button id="process" class="primary">Review records</button></div>
+  <details id="mapper"><summary>Check field mapping</summary><div class="mapping" id="mappings"></div><p>Entra ResultType and status.errorCode use zero for success. Check your source schema. Other numbers stay unclassified. Time values need an explicit offset, Z or Unix time.</p></details>
+ </article>
+ <div id="reviewStatus" role="status"></div>
+ <div id="workspace" hidden>
+  <div class="metrics" id="overview"></div>
+  <div class="dash">
+   <article><div class="line"><h2>Activity by time</h2><small id="span"></small></div><div class="hist" id="hist"></div><div class="line"><small id="start"></small><small id="finish"></small></div><small>UTC · <em>All other results</em> &nbsp; <span class="gold">Failures</span> · Unknown times excluded</small></article>
+   <article><div class="line"><h2>Frequent values</h2><select id="dimension" aria-label="Group events"><option value="actor">Account</option><option value="event">Activity</option><option value="source">Source</option><option value="trace">Reference</option><option value="result">Raw result</option></select></div><div id="facets"></div></article>
+  </div>
+  <article class="records">
+   <div class="line"><h2>Event trail</h2><button id="resetFilters">Reset filters</button></div>
+   <div class="filters"><input type="search" aria-label="Search mapped fields" id="query" placeholder="Find account, IP, ID or activity" autocomplete="off" maxlength="100"><select id="state" aria-label="Outcome"><option value="">All outcomes</option><option>Failure</option><option>Success</option><option>Unknown</option><option>Other</option></select>
+   <select id="quality" aria-label="Evidence quality"><option value="">All records</option><option value="missing">Unknown time</option><option value="repeat">Repeated rows</option><option value="noactor">Missing account</option></select>
+   <button id="direction">Oldest first ↓</button></div>
+   <div id="picked" class="controls"></div>
+   <div id="tablewrap" tabindex="0" aria-label="Scrollable event table"><table><thead><tr><th>Record</th><th>Time · UTC</th><th>Account</th><th>Source</th><th>Activity</th><th>Outcome</th><th>Reference</th></tr></thead><tbody id="body"></tbody></table></div>
+   <div class="line"><small id="pageCount" role="status"></small><div class="controls"><button id="prev">← Previous</button><button id="next">Next →</button></div></div>
+   <p>Choose a record number for its mapped values. Select an account, source or reference to isolate related events. Repeats are flagged against the full input and retained.</p>
+   <details id="detail"><summary>Record detail</summary><pre id="recordDetail"></pre></details>
+  </article>
+ </div>
+</section>
+<section id="verify" hidden>
+ <article><h2>Verify a file without opening its contents</h2><p>Hash the original bytes locally. Obtain the expected digest from a trusted source. A match checks integrity, not the publisher’s identity.</p>
+ <div class="controls"><button id="fileButton" class="primary">Select file</button><input id="hashFile" type="file" hidden><select aria-label="Hash algorithm" id="algorithm"><option>SHA-256</option><option>SHA-384</option><option>SHA-512</option></select><small id="hashSize">64 MiB maximum</small></div>
+ <pre id="actual">No file selected.</pre><label for="expected">Expected digest (optional)</label><input id="expected" type="text" maxlength="256" autocomplete="off" placeholder="Paste a hexadecimal checksum"><div role="status" id="verdict"></div></article>
+</section>
+<div id="classic"><div class="line" id="intro"><p id="hint"></p><button id="example">Use example</button></div>
 <section class="trail" id="flow" hidden><div class="line"><h2>Transformation history</h2><div class="controls"><select id="choice" aria-label="Transformation"></select><button id="append">Add step</button></div></div>
 <div id="sequence"></div><div class="line"><small>Choose a step to preview it. Plans contain tool names only.</small><div class="controls"><button id="undo">Undo last</button><button id="savePlan">Save plan</button><button id="loadPlan">Load plan</button><input hidden type="file" id="planFile" accept=".json"></div></div></section>
 <div class="grid">
 <article><div class="line"><h2 id="inputLabel">Source</h2><div class="controls"><button id="read">Open text</button><input hidden type="file" id="pick" accept=".txt,.json,.log,.csv,.jsonl,.xml,.md"><button id="clear">Clear</button></div></div>
-<textarea aria-labelledby="inputLabel" maxlength="262144" id="source" autocomplete="off" placeholder="Paste UTF-8 text or drop a text file"></textarea>
-<div id="pair" hidden><label for="other">Revised JSON</label><textarea id="other" maxlength="262144" autocomplete="off"></textarea></div>
+<textarea aria-labelledby="inputLabel"  id="source" autocomplete="off" placeholder="Paste UTF-8 text or drop a text file"></textarea>
+<div id="pair" hidden><label for="other">Revised JSON</label><textarea id="other"  autocomplete="off"></textarea></div>
 <div class="line"><small id="bytes"></small><button class="primary" id="execute">Analyze →</button></div></article>
-<article><div class="line"><h2>Result</h2><div class="controls"><button id="copy">Copy</button><button id="save">Save text</button></div></div>
+<article><div class="line"><h2>Result</h2><div class="controls"><button id="copy">Copy</button></div></div>
 <pre tabindex="0" id="answer" aria-label="Result"></pre><div class="line"><small id="foot"></small><button id="advance">Use result as input</button></div></article></div>
 <div id="stats"></div><p id="status" role="status"></p>
-<details><summary>Privacy, limitations and offline use</summary>
-<p>This page reads up to 256 KiB of UTF-8 text per source. It processes data in this tab, without analytics or automatic storage. Hosting requests still reach GitHub Pages. For disconnected use, save the offline copy and open it in a current browser.</p>
-<p>Use synthetic or approved non-sensitive samples. Masking can miss secrets and identifying details. Inspect every result before copying it. Clipboard, downloads, browser extensions and session recovery are outside the tool’s control. Hashes apply to editor text after newline normalization, not original file bytes.</p>
+</div><details><summary>Privacy, limitations and offline use</summary>
+<p>The text editor reads up to 256 KiB of UTF-8 text per source. It processes data in this tab, without analytics or automatic storage. Hosting requests still reach GitHub Pages. For disconnected use, save the offline copy and open it in a current browser.</p>
+<p>Use synthetic or approved non-sensitive samples. Masking can miss secrets and identifying details. Inspect every result before copying it. Clipboard, downloads, browser extensions and session recovery are outside the tool’s control. Editor hashes apply to editor text after newline normalization, not original file bytes.</p>
 <p>Only click through to external sites when you intend to leave the tool. The offline copy always starts with synthetic examples. No inputs or results are embedded.</p></details>
 <details><summary>Design credits and code license</summary><p>Data Lens is an independent VIDRARCH project. GCHQ’s <a href="https://gchq.github.io/CyberChef/" rel="noreferrer">CyberChef</a> inspired the general idea of composing data transformations in a browser. No affiliation or endorsement is implied. This implementation uses native browser APIs and its own interface, examples and source code.</p><p>Reusable code is covered by the portfolio’s <a href="https://github.com/VIDRARCH/vidrarch.github.io/blob/main/LICENSE-CODE">MIT license</a>. VIDRARCH branding is separate. The license text is included in the HTML source.</p></details>
 <noscript>This tool needs JavaScript to process data locally.</noscript></main>
@@ -244,6 +300,164 @@ async function analyze(task,s,other,plan){
  const output=['Format estimate   '+type,'','SHA-256 of editor text',await fingerprint(s),'','Potential masking matches   '+matches,'','Suggested next step',matches?'Review Mask before sharing.':({'Possible Base64':'Try Decode Base64 in Transform.','Possible hex':'Try Hex to UTF-8 in Transform.','Possible epoch':'Try Unix time to UTC in Transform.',JSON:'Use Compare for a second version, or Transform to format JSON.'}[type]||'Choose Transform to clean or convert the text.')].join('\n');
  return [output,{'UTF-8 bytes':sizeOf(s),'Lines':s.split('\n').length,'Mask matches':matches},'Format estimates are hints. A hash alone does not establish authenticity.'];
 }
+// Analyst review: normalize exports without fetching remote schemas.
+const reviewLimit=2*1024*1024;
+function csvObjects(raw,sep=','){
+ const rows=[];let line=[],field='',inside=false,closed=false,cells=0;
+ function push(){
+  requireValue(++cells<=180000&&line.length<256,'Table exceeds the field limit.');
+  line.push(field);field='';closed=false;
+ }
+ function end(){
+  if(field.length||closed||line.length){
+   push();rows.push(line);line=[];
+   requireValue(rows.length<=10001,'Use up to 10,000 records.');
+  }
+ }
+ for(let i=0;i<raw.length;i++){
+  const c=raw[i];
+  if(inside){
+   if(c==='"'){
+    if(raw[i+1]==='"'){field+='"';i++}
+    else{inside=false;closed=true}
+   }else field+=c;
+  }else if(c===sep)push();
+  else if(c==='\r'||c==='\n'){
+   end();if(c==='\r'&&raw[i+1]==='\n')i++;
+  }else if(c==='"'&&!field&&!closed)inside=true;
+  else{requireValue(!closed&&c!=='"','Malformed quote near record '+(rows.length+1));field+=c}
+ }
+ requireValue(!inside,'Unclosed CSV quote.');end();
+ const keys=(rows.shift()||[]).map(k=>k.trim());
+ requireValue(keys.length&&keys.every(k=>k&&k.length<=180)&&new Set(keys).size===keys.length,'Use unique, nonempty headers up to 180 characters.');
+ return rows.map((r,i)=>{
+  requireValue(r.length===keys.length,'Column count differs at record '+(i+1)+'.');
+  return Object.fromEntries(r.map((v,j)=>[keys[j],v]));
+ });
+}
+function readRows(s){
+ requireValue(sizeOf(s)<=reviewLimit,'Use an export up to 2 MiB.');
+ const raw=s.trimStart();
+ requireValue(raw.length,'Paste records, select an example or open a file.');
+ let rows;
+ if(raw[0]==='['||raw[0]==='{'){
+  try{
+   const doc=JSON.parse(raw);
+   rows=Array.isArray(doc)?doc:[doc.value,doc.results,doc.records].find(Array.isArray)||[doc];
+  }catch{
+   rows=[];
+   for(const [i,l] of raw.split(/\r?\n/).entries()){
+    if(!l.trim())continue;
+    try{rows.push(JSON.parse(l))}catch{throw Error('Invalid JSON or JSON Lines at line '+(i+1)+'.')}
+   }
+  }
+ }else rows=csvObjects(s.replace(/^\uFEFF/,''),raw.split(/\r?\n/,1)[0].includes('\t')?'\t':',');
+ requireValue(rows.length&&rows.length<=10000,'Expected 1–10,000 records.');
+ let cells=0;
+ const keys=new Set();let totalWidth=0;
+ const records=rows.map((row,i)=>{
+  requireValue(row&&typeof row==='object'&&!Array.isArray(row),'Expected an object at record '+(i+1));
+  const r=row.result&&typeof row.result==='object'&&!Array.isArray(row.result)?row.result:row;
+  const copy=Object.assign(Object.create(null),r);
+  for(const [key,value] of Object.entries(r)){
+   if(value&&typeof value==='object'){
+    if(!Array.isArray(value))for(const [k,v] of Object.entries(value)){
+     if(!Object.hasOwn(copy,key+'.'+k))copy[key+'.'+k]=v;
+    }
+    delete copy[key];
+   }
+  }
+  for(const k of Object.keys(copy)){
+   requireValue(++cells<=180000&&k.length<=180,'Reduce the row count or column width.');
+   if(copy[k]!==null&&typeof copy[k]==='object'){delete copy[k];continue}
+   totalWidth+=k.length;requireValue(totalWidth<=4000000,"Reduce header lengths or row count.");keys.add(k);
+  }
+  requireValue(keys.size<=256,'Use at most 256 distinct fields.');
+  return copy;
+ });
+ requireValue(keys.size,'No scalar fields detected.');
+ return {records,keys:[...keys]};
+}
+const fields={
+ time:['createdDateTime','TimeGenerated','Timestamp','_time','@timestamp','time','ts','date','Date (UTC)'],
+ actor:['userPrincipalName','AccountUpn','InitiatingProcessAccountUpn','AccountName','InitiatingProcessAccountName','actor','user','username','Account','User principal name','User name'],
+ source:['IPAddress','ipAddress','RemoteIP','src_ip','sourceIp','src','source','id.orig_h','IP address'],
+ event:['AppDisplayName','application','operationName','ActionType','event','action','EventID','event_type','activityDisplayName','Operation','DeviceName'],
+ result:['ResultType','status.errorCode','errorCode','Sign-in error code','result','outcome','status','ResultStatus'],
+ trace:['CorrelationId','RequestId','correlation_id','traceId','sessionId','ReportId','Correlation ID','id']
+};
+function detect(keys){
+ const lower=new Map(keys.map(k=>[k.toLowerCase(),k]));
+ return Object.fromEntries(Object.entries(fields).map(([k,list])=>[k,list.map(name=>lower.get(name.toLowerCase())).find(Boolean)||'']));
+}
+function moment(input){
+ const v=String(input??'').trim();
+ if(/^\d{10}(?:\.\d+)?$/.test(v))return new Date(+v*1000).toISOString();
+ if(/^\d{13}$/.test(v))return new Date(+v).toISOString();
+ const m=v.match(/^(\d{4})-(\d\d)-(\d\d)[T ](\d\d):(\d\d):(\d\d)(?:\.\d{1,9})?(Z|[+-]\d\d:?\d\d)$/i);
+ if(!m||+m[2]<1||+m[2]>12||+m[3]<1||+m[3]>new Date(Date.UTC(+m[1],+m[2],0)).getUTCDate()||+m[4]>23||+m[5]>59||+m[6]>59)return null;
+ const stamp=Date.parse(v.replace(' ','T'));
+ return Number.isFinite(stamp)?new Date(stamp).toISOString():null;
+}
+function disposition(k,v){
+ if(!v)return 'Unknown';
+ if(/^(resulttype|status\.errorcode|sign-in error code)$/i.test(k)&&/^\d+$/.test(v))return Number(v)===0?'Success':'Failure';
+ if(/^(success|succeeded|successful)$/i.test(v))return 'Success';
+ if(/^(failure|fail|failed|denied|blocked)$/i.test(v))return 'Failure';
+ return 'Other';
+}
+function project(records,mapping){
+ const seen=new Set();
+ return records.map((r,i)=>{
+  const v=Object.fromEntries(Object.entries(mapping).map(([k,col])=>[k,col?String(r[col]??'').trim():'']));
+  const identity=JSON.stringify(Object.keys(r).sort().map(k=>[k,r[k]]));
+  const duplicate=seen.has(identity);seen.add(identity);
+  const utc=moment(v.time);
+  return {...v,index:i+1,utc,duplicate,outcome:disposition(mapping.result,v.result)};
+ }).sort((a,b)=>a.utc===b.utc?a.index-b.index:!a.utc?1:!b.utc?-1:a.utc<b.utc?-1:1);
+}
+function summarize(rows){
+ const seen=new Set();let failures=0,unknown=0,duplicates=0;
+ for(const r of rows){
+  if(r.actor)seen.add(r.actor);
+  if(r.outcome==='Failure')failures++;
+  if(!r.utc)unknown++;
+  if(r.duplicate)duplicates++;
+ }
+ return {failures,unknown,duplicates,actors:seen.size};
+}
+function counts(rows,key){
+ const m=new Map();
+ for(const row of rows)if(row[key])m.set(row[key],(m.get(row[key])||0)+1);
+ return [...m].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+}
+function eventJson(s){return JSON.stringify(readRows(s).records)}
+function tableJson(s,delimiter){return show(csvObjects(s,delimiter))}
+function fromFiletime(s){
+ requireValue(/^\d{1,18}$/.test(s.trim()),'Use a Windows FILETIME value.');
+ return new Date(Number(BigInt(s.trim())/10000n-11644473600000n)).toISOString();
+}
+function addTools(){
+ const extra=[
+ ['CSV to JSON',s=>tableJson(s,',')],['TSV to JSON',s=>tableJson(s,'\t')],
+ ['JSON Lines to array',s=>show(s.split(/\r?\n/).filter(x=>x.trim()).map(parse))],
+ ['Array to JSON Lines',s=>{const a=parse(s);requireValue(Array.isArray(a),'Expected an array.');return a.map(x=>JSON.stringify(x)).join('\n')}],
+ ['Flatten event fields',eventJson],
+ ['Normalize event timeline',s=>{const table=readRows(s);return show(project(table.records,detect(table.keys)))}],
+ ['FILETIME to UTC',fromFiletime],
+ ['UTC to Unix seconds',s=>{const t=moment(s);requireValue(t,'Include an offset or Z.');return String(Date.parse(t)/1000)}],
+ ['URL parameters to JSON',s=>show([...new URLSearchParams(s.includes('?')?s.slice(s.indexOf('?')+1).split('#')[0]:s)])],
+ ['Count exact lines',s=>show(counts(s.split(/\r?\n/).map(x=>({x})),'x'))],
+ ['Remove blank lines',s=>s.split(/\r?\n/).filter(x=>x.trim()).join('\n')],
+ ['Extract email addresses',s=>[...new Set(s.match(/\b[\w.+%-]{1,100}@[\w.-]{1,200}\.[a-z]{2,32}\b/gi)||[])].join('\n')],
+ ['Extract IPv4 addresses',s=>[...new Set((s.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g)||[]).filter(ip=>ip.split('.').every(x=>Number(x)<=255)))].join('\n')],
+ ['Extract SHA-256 values',s=>[...new Set(s.toLowerCase().match(/\b[\da-f]{64}\b/g)||[])].join('\n')],
+ ['Decode JSON string',s=>{const a=parse(s);requireValue(typeof a==='string','Expected a quoted JSON string.');return a}],
+ ['Encode JSON string',s=>JSON.stringify(s)]
+ ];
+ for(const [name,op] of extra)steps.set(name,op);
+}
+addTools();
 const pristine='<!doctype html>\n'+document.documentElement.outerHTML;
 const by=id=>document.getElementById(id);
 const examples={
@@ -254,7 +468,7 @@ const examples={
  Timeline:['Order JSON or JSON Lines events by timestamp, time, _time, createdDateTime or TimeGenerated.', 'Build timeline','{"time":"2026-11-02T09:03:00-05:00","actor":"Lee","event":"Review"}\n{"time":"2026-11-02T14:01:00Z","actor":"Ari","event":"Import"}\n{"actor":"Lee","event":"Note"}']
 };
 let task='Inspect',plan=['Decode Base64','Format JSON'],revision=0,last=null;
-const drafts=new Map();
+
 function button(parent,title,action){
  const el=document.createElement('button');el.textContent=title;el.onclick=action;parent.append(el);return el;
 }
@@ -262,7 +476,7 @@ function message(t,bad=false){by('status').textContent=t;by('status').className=
 function reset(){
  revision++;last=null;by('stats').replaceChildren();by('answer').textContent='Run the selected task to see a result.';
  by('bytes').textContent=sizeOf(by('source').value).toLocaleString()+' bytes';by('foot').textContent='No active result';
- for(const key of ['advance','copy','save'])by(key).disabled=true;
+ for(const key of ['advance','copy'])by(key).disabled=true;
  message('Input stays in this tab. Use non-sensitive data.');
 }
 function renderPlan(){
@@ -271,15 +485,16 @@ function renderPlan(){
  by('undo').disabled=!plan.length;by('savePlan').disabled=!plan.length;by('append').disabled=plan.length>=12;
 }
 function choose(name){
- if(by('source').dataset.ready)drafts.set(task,[by('source').value,by('other').value]);
- task=name;
+ wipe();task=name;
+ by('classic').hidden=!examples[name];by('review').hidden=name!=='Events';by('verify').hidden=name!=='Verify';
  for(const b of by('tasks').children)b.setAttribute('aria-pressed',String(b.textContent===task));
+ if(name==='Events')return sample('Entra');if(name==='Verify')return;
  by('hint').textContent=examples[task][0];by('execute').textContent=examples[task][1];
  by('pair').hidden=task!=='Compare';by('flow').hidden=task!=='Transform';
  by('inputLabel').textContent=task==='Compare'?'Original JSON':'Source';
- const [s,r]=drafts.get(task)||examples[task].slice(2);
+ const [s,r]=examples[task].slice(2);
  by('source').value=s;by('other').value=r||'';by('source').dataset.ready='yes';reset();renderPlan();
- if(!drafts.has(task))run();
+ run();
 }
 async function run(n=plan.length){
  reset();const id=revision;
@@ -295,7 +510,7 @@ async function run(n=plan.length){
    const value=document.createElement('strong');value.textContent=v.toLocaleString();
    card.append(label,value);by('stats').append(card);
   }
-  for(const key of ['copy','save','advance'])by(key).disabled=false;
+  for(const key of ['copy','advance'])by(key).disabled=false;
   message(hint);
  }catch(e){if(id===revision){message(e.message,true);by('answer').textContent='No result. Check the input and try again.'}}
 }
@@ -316,7 +531,7 @@ async function loadText(file,isPlan){
   }else{by('source').value=s;reset();message('File opened as text. Line endings may be normalized.')}
  }catch(e){message(e.message,true)}
 }
-for(const name of Object.keys(examples))button(by('tasks'),name,()=>choose(name));
+for(const name of ['Events',...Object.keys(examples),'Verify'])button(by('tasks'),name,()=>{if(task!==name)choose(name)});
 for(const name of steps.keys())by('choice').add(new Option(name,name));
 by('execute').onclick=()=>run();
 by('source').oninput=by('other').oninput=reset;
@@ -333,8 +548,7 @@ by('advance').onclick=()=>{
  if(!confirm('Replace the current source with the displayed result?'))return;
  by('source').value=last;reset();
 };
-by('copy').onclick=async()=>{try{await navigator.clipboard.writeText(last);message('Copied to the system clipboard.')}catch{message('Select the result text and copy it manually.',true)}};
-by('save').onclick=()=>saveAs('lens-result.txt',last);
+by('copy').onclick=async()=>{if(!confirm("Copy this result outside Lens to the system clipboard?"))return;try{await navigator.clipboard.writeText(last);message('Copied to the system clipboard.')}catch{message('Select the result text and copy it manually.',true)}};
 by('offline').onclick=()=>saveAs('VIDRARCH-Data-Lens.html',pristine,'text/html');
 by('savePlan').onclick=()=>saveAs('lens-plan.json',show({format:'vidrarch-lens-1',actions:plan}),'application/json');
 by('append').onclick=()=>{if(plan.length<12)plan.push(by('choice').value);renderPlan();reset()};
@@ -344,7 +558,169 @@ for(const [control,input] of [['read','pick'],['loadPlan','planFile']]){
  by(input).onchange=e=>{loadText(e.target.files[0],input==='planFile');e.target.value=''};
 }
 window.ondragover=e=>e.preventDefault();
-window.ondrop=e=>{e.preventDefault();loadText(e.dataTransfer.files[0],false)};
-choose('Inspect');
+let dataset,mapping,trail=[],picked=new Map(),offset=0,reverse=false,checksum='',idle;
+const put=(id,v)=>by(id).textContent=v;
+function el(parent,tag,v=''){
+ const node=document.createElement(tag);node.textContent=v;parent.append(node);return node;
+}
+function clearFilters(){
+ picked.clear();offset=0;reverse=false;
+ for(const key of ['query','quality','state'])by(key).value='';
+ by('dimension').selectedIndex=0;
+}
+function clearReview(){
+ dataset=mapping=null;trail=[];clearFilters();
+ for(const id of ['picked','overview','facets','body','mappings','recordDetail','reviewStatus','origin','hist','start','finish','span','pageCount'])put(id,'');
+ by('workspace').hidden=by('mapper').hidden=true;
+ by('mapper').open=by('detail').open=false;
+}
+function clearDigest(){
+ checksum='';put('actual','No file selected.');put('verdict','');put('hashSize','64 MiB maximum');
+}
+function wipe(){
+ for(const k of ['source','other','expected','paste','logFile','hashFile','pick','planFile'])by(k).value='';
+ reset();clearReview();clearDigest();by('pasteBox').hidden=true;
+ put('origin','Select a synthetic sample or open non-sensitive records.');
+}
+function erase(){
+ wipe();plan=['Decode Base64','Format JSON'];renderPlan();
+ by('choice').selectedIndex=by('algorithm').selectedIndex=0;
+}
+by('wipe').onclick=erase;
+function arm(){clearTimeout(idle);idle=setTimeout(erase,900000)}
+for(const e of ['keydown','pointerdown','input','wheel','touchstart'])window.addEventListener(e,arm,{passive:true});
+window.addEventListener('pagehide',erase);
+function sample(kind){
+ const events=Array.from({length:36},(_,i)=>({
+ CreatedDateTime:new Date(Date.UTC(2026,9,6,12,i*2)).toISOString(),
+ UserPrincipalName:['alex','sam','lee','maya'][i%4]+'@example.test',IPAddress:'192.0.2.'+(i%5+1),
+ AppDisplayName:['Documents','Mail','Portal'][i%3],ResultType:i%5===0||i===16?50126:0,CorrelationId:'lab-'+Math.floor(i/3)
+ }));
+ events.push(events[8],{UserPrincipalName:'lee@example.test',AppDisplayName:'Calendar'});
+ const input=kind==='Entra'?JSON.stringify(events):kind==='Splunk'?['_time,user,src,action,status',...events.slice(0,16).map(e=>[e.CreatedDateTime,e.UserPrincipalName,e.IPAddress,'"Access, portal"',e.ResultType?'denied':'success'].join(','))].join('\n'):
+ events.slice(0,12).map((e,i)=>JSON.stringify({Timestamp:e.CreatedDateTime,AccountName:e.UserPrincipalName,DeviceName:'LAB-01',ActionType:i%2?'FileCreated':'ProcessCreated',ReportId:i})).join('\n');
+ review(input,'Synthetic · '+kind);
+}
+function report(msg,bad=false){put('reviewStatus',msg);by('reviewStatus').className=bad?'bad':''}
+function remap(){
+ clearFilters();trail=project(dataset.records,mapping);
+ const n=Object.values(mapping).filter(Boolean).length;
+ report(n+' of 6 fields mapped. '+(n?'Check the mapping before interpreting results.':'Open field mapping to select columns.'),!n);
+ draw();
+}
+function review(text,label){
+ revision++;clearReview();
+ try{
+  dataset=readRows(text);mapping=detect(dataset.keys);
+  for(const key of Object.keys(mapping)){
+   const select=el(el(by('mappings'),'label',key.toUpperCase()),'select');
+   select.add(new Option('Unmapped',''));
+   for(const k of dataset.keys)select.add(new Option(k,k));
+   select.value=mapping[key];select.onchange=()=>{mapping[key]=select.value;remap()};
+  }
+  put('origin',label+' · '+dataset.records.length+' records');
+  by('paste').value='';by('pasteBox').hidden=true;by('mapper').hidden=by('workspace').hidden=false;
+  by('mapper').open=!Object.values(mapping).some(Boolean);remap();
+ }catch(e){report(e.message,true)}
+}
+function chart(rows){
+ put('hist','');put('start','');put('finish','');
+ const times=rows.filter(r=>r.utc);
+ put('span',times.length+' timed events');
+ if(!times.length)return;
+ const lo=Date.parse(times[0].utc),hi=Date.parse(times.at(-1).utc);
+ const bins=Array.from({length:hi===lo?1:20},()=>[0,0]);
+ for(const r of times){
+  const b=bins[Math.floor((Date.parse(r.utc)-lo)*bins.length/(hi-lo+1))];
+  b[0]++;if(r.outcome==='Failure')b[1]++;
+ }
+ const peak=Math.max(...bins.map(b=>b[0]));
+ bins.forEach(([total,failed],i)=>{
+  const bar=el(by('hist'),'div');bar.style.height=100*total/peak+'%';
+  bar.title=new Date(lo+Math.ceil(i*(hi-lo+1)/bins.length)).toISOString()+' · '+total+' events · '+failed+' failures';
+  el(bar,'i').style.height=100*failed/(total||1)+'%';
+ });
+ put('start',times[0].utc.slice(0,19).replace('T',' '));put('finish',times.at(-1).utc.slice(0,19).replace('T',' '));
+}
+function focusValue(k,v){picked.set(k,v);draw()}
+function draw(start=0){
+ offset=start;
+ for(const key of ['overview','body','picked','facets','recordDetail'])put(key,'');
+ by('detail').open=false;
+ const q=by('query').value.trim().toLowerCase(),state=by('state').value,quality=by('quality').value;
+ const filters=[...picked];
+ const rows=trail.filter(r=>(!state||r.outcome===state)&&(!quality||(quality==='repeat'?r.duplicate:quality==='missing'?!r.utc:!r.actor))&&filters.every(([k,v])=>r[k]===v)&&(!q||Object.keys(fields).some(k=>r[k].toLowerCase().includes(q))||r.utc?.toLowerCase().includes(q)));
+ const m=summarize(rows);
+ for(const [k,v] of Object.entries({Events:rows.length,Failures:m.failures,Accounts:m.actors,'No time':m.unknown,Repeats:m.duplicates})){
+  const card=el(by('overview'),'div');el(card,'small',k);el(card,'strong',v.toLocaleString());
+ }
+ chart(rows);
+ for(const [k,v] of filters)button(by('picked'),k+' · '+v.slice(0,80)+' ×',()=>{picked.delete(k);draw()});
+ const key=by('dimension').value;
+ for(const [v,n] of counts(rows,key).slice(0,5)){
+  const b=button(by('facets'),'',()=>focusValue(key,v));el(b,'span',v);el(b,'strong',n);
+  b.style.setProperty('--width',100*n/rows.length+'%');
+ }
+ if(!by('facets').children.length)put('facets','No mapped values in this selection.');
+ if(reverse)rows.reverse();
+ put('direction',reverse?'Newest first ↑':'Oldest first ↓');
+ for(const r of rows.slice(start,start+25)){
+  const tr=el(by('body'),'tr');
+  button(el(tr,'td'),String(r.index)+(r.duplicate?' · repeat':''),()=>{
+   put('recordDetail',JSON.stringify(r,null,2));by('detail').open=true;by('detail').scrollIntoView({block:'nearest'});
+  }).className='cell';
+  el(tr,'td',r.utc?.replace('T',' ').replace('Z','')||'Unknown');
+  for(const k of ['actor','source','event','outcome','trace']){
+   const cell=el(tr,'td');
+   if(k==='outcome'){cell.textContent=r.outcome;cell.dataset.state=r.outcome}
+   else if(r[k])button(cell,r[k],()=>focusValue(k,r[k])).className='cell';
+   else cell.textContent='—';
+  }
+ }
+ by('tablewrap').scrollTop=0;
+ put('pageCount',rows.length?(start+1)+'–'+Math.min(rows.length,start+25)+' of '+rows.length:'No matches · reset filters to start over');
+ by('prev').disabled=!start;by('next').disabled=start+25>=rows.length;
+}
+for(const kind of ['Splunk','Entra','Defender'])by('demo'+kind).onclick=()=>sample(kind);
+by('prev').onclick=()=>draw(offset-25);by('next').onclick=()=>draw(offset+25);
+by('direction').onclick=()=>{reverse=!reverse;draw()};
+by('resetFilters').onclick=()=>{clearFilters();draw()};
+for(const id of ['dimension','state','query','quality'])by(id).oninput=()=>draw();
+by('pasteBtn').onclick=()=>{by('pasteBox').hidden=!by('pasteBox').hidden;if(!by('pasteBox').hidden)by('paste').focus()};
+by('paste').oninput=()=>{revision++;clearReview()};
+by('process').onclick=()=>review(by('paste').value,'Pasted records');
+function compareDigest(){
+ const target=by('expected').value.trim().toLowerCase();
+ const valid=target.length===checksum.length&&/^[0-9a-f]+$/.test(target);
+ put('verdict',!checksum||!target?'':!valid?'Expected '+checksum.length+' hexadecimal characters.':target===checksum?'Match · identical digest':'Mismatch · check the file and algorithm.');
+ by('verdict').className=target!==checksum?'bad':'';
+}
+by('expected').oninput=compareDigest;
+by('algorithm').onchange=()=>{revision++;clearDigest();by('expected').value=''};
+async function receive(file){
+ if(!file)return;
+ const id=++revision;
+ try{
+  if(task==='Verify'){
+   clearDigest();requireValue(file.size<=67108864,'File exceeds 64 MiB.');
+   put('actual','Calculating…');
+   const buf=await file.arrayBuffer();if(id!==revision)return;
+   const hash=await crypto.subtle.digest(by('algorithm').value,buf);
+   if(id!==revision)return;
+   checksum=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join('');
+   put('actual',checksum);put('hashSize',file.size.toLocaleString()+' bytes');compareDigest();
+  }else if(task==='Events'){
+   clearReview();by('paste').value='';requireValue(file.size<=reviewLimit,'Use a file up to 2 MiB.');
+   const data=await file.arrayBuffer();
+   if(id===revision)review(new TextDecoder('utf-8',{fatal:true}).decode(data),'Local export');
+  }else await loadText(file,false);
+ }catch(e){if(id===revision)task==='Events'?report(e.message,true):put('actual',e.message)}
+}
+for(const [btn,file] of [['fileButton','hashFile'],['readLogs','logFile']]){
+ by(btn).onclick=()=>by(file).click();
+ by(file).onchange=e=>{receive(e.target.files[0]);e.target.value=''};
+}
+window.ondrop=e=>{e.preventDefault();receive(e.dataTransfer.files[0])};
+arm();choose(location.hash==='#events'?'Events':'Inspect');
 </script>
 </body></html>

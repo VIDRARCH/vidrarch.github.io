@@ -20,7 +20,7 @@ with sync_playwright() as pw:
         page.click('#sequence button:first-child')
         expect(page.locator('#foot')).to_contain_text('step 1')
         page.fill('#source','UNIQUE_PRIVATE_TEST_395')
-        assert page.is_disabled('#save')
+        assert page.is_disabled('#copy')
         with page.expect_download() as dl:
             page.click('#savePlan')
         data=json.loads(dl.value.path().read_text())
@@ -40,6 +40,38 @@ with sync_playwright() as pw:
         page.click('#execute')
         expect(answer).to_contain_text('<img')
         assert answer.locator('img').count()==0
+        page.get_by_role('button',name='Events',exact=True).click()
+        assert page.input_value('#source')==''
+        expect(page.locator('#body tr')).to_have_count(25)
+        assert page.evaluate('document.documentElement.scrollWidth')<=width
+        page.click('#next')
+        expect(page.locator('#body tr')).to_have_count(13)
+        page.select_option('#quality','repeat')
+        expect(page.locator('#body tr')).to_have_count(1)
+        page.click('#demoSplunk')
+        expect(page.locator('#body')).to_contain_text('Access, portal')
+        page.click('#demoDefender')
+        expect(page.locator('#body')).to_contain_text('FileCreated')
+        page.click('#pasteBtn')
+        page.fill('#paste','user,status\nTEST_ONLY_115,success')
+        page.click('#process')
+        page.click('#facets button')
+        expect(page.locator('#body')).to_contain_text('TEST_ONLY_115')
+        with page.expect_download() as dl:
+            page.click('#offline')
+        assert 'TEST_ONLY_115' not in dl.value.path().read_text()
+        page.click('#wipe')
+        assert 'TEST_ONLY_115' not in page.content()
+        page.get_by_role('button',name='Verify',exact=True).click()
+        page.set_input_files('#hashFile',{'name':'sample.bin','mimeType':'application/octet-stream','buffer':b'abc'})
+        import hashlib
+        page.fill('#expected',hashlib.sha256(b'abc').hexdigest())
+        expect(page.locator('#verdict')).to_contain_text('Match')
+        page.fill('#expected','0'*64)
+        expect(page.locator('#verdict')).to_contain_text('Mismatch')
+        page.evaluate("window.dispatchEvent(new Event('pagehide'))")
+        assert not page.input_value('#expected')
+        expect(page.locator('#actual')).to_contain_text('No file')
         assert not errors,errors
         assert not requests,requests
         print(width,'passed')
