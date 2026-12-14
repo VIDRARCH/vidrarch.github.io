@@ -129,7 +129,7 @@ with sync_playwright() as pw:
         expect(page.locator('#result')).to_have_text('BLUE SKY 42')
         for slug,phrase in [('base64','Hello'),('json-formatter','Ocean'),('hash-generator','ba7816bf'),('uuid-generator','-'),('csv-to-json','pear'),('timestamp-converter','2023-11-14'),('text-diff','Meet at 4'),('image','pixels'),('verify','ba7816bf')]:
             page.goto(base+'/lens/')
-            page.locator('a[href="'+slug+'/"]').click()
+            page.locator('.cards a[href="'+slug+'/"]').click()
             if slug in ['image','verify']:
                 page.set_input_files('#file',{'name':'test.png','mimeType':'image/png','buffer':png if slug=='image' else b'abc'})
             page.click('#run' if slug in ['image','verify','uuid-generator'] else '#demo')
