@@ -6,7 +6,13 @@
 
 I build browser tools and interactive examples that make technical tasks easier to understand.
 
-## [Lens · Free browser tools](https://vidrarch.github.io/lens/)
+## [Lens Workspace](https://vidrarch.github.io/lens/workspace/)
+
+Combine 166 operations in one browser tab. Drag steps into order, preview intermediate results and share a workflow without including your input.
+
+[Try a two-step example](https://vidrarch.github.io/lens/workspace/#plan=%5B%22Remove%20duplicate%20lines%22%2C%22Natural%20sort%22%5D) · [Browse free tools](https://vidrarch.github.io/lens/)
+
+### Quick tasks
 
 Start with a task. Each tool runs in your browser without an account or file upload.
 
@@ -14,8 +20,6 @@ Start with a task. Each tool runs in your browser without an account or file upl
 - [Compare two texts](https://vidrarch.github.io/lens/text-diff/) to see which lines changed.
 - [Format JSON](https://vidrarch.github.io/lens/json-formatter/) to make a dense block of data readable.
 - [Check a file](https://vidrarch.github.io/lens/verify/) against a publisher’s checksum.
-
-For multi-step tasks, [open the advanced workspace](https://vidrarch.github.io/lens/workspace/). Share a sequence of operations without including your input, or download a clean copy for offline use.
 
 [How Lens works and its limits](DATA-LENS.md)
 

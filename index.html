@@ -48,7 +48,13 @@
     ]
   }
   </script>
-<style>.lens-entry{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:20px 24px;margin:16px auto;border:1px solid #496063;background:#0e242a;border-radius:16px;color:#f1fcfa}.lens-entry strong{font-size:1.3rem}.lens-entry p{margin:6px 0 0;color:#bfd2d6;line-height:1.5}.portfolio-page .header-actions .btn{white-space:nowrap}@media(max-width:600px){.portfolio-page .site-header{justify-content:space-between}.portfolio-page .header-actions .btn{font-size:13px;padding:9px}.portfolio-page .main-nav{justify-content:space-between}.lens-entry{padding:16px}}</style></head>
+<style>.lens-entry{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:20px 24px;margin:16px auto;border:1px solid #496063;background:#0e242a;border-radius:16px;color:#f1fcfa}.lens-entry strong{font-size:1.3rem}.lens-entry p{margin:6px 0 0;color:#bfd2d6;line-height:1.5}.portfolio-page .header-actions .btn{white-space:nowrap}@media(max-width:600px){.portfolio-page .site-header{justify-content:space-between}.portfolio-page .header-actions .btn{font-size:13px;padding:9px}.portfolio-page .main-nav{justify-content:space-between}.lens-entry{padding:16px}}</style><style>
+.portfolio-page .lens-entry{display:grid;grid-template-columns:1.55fr 1fr;gap:28px;padding:clamp(18px,3vw,38px);background:linear-gradient(112deg,#0a1c27,#103335);border-color:#365256}
+.lens-entry .lens-copy h2{font-size:clamp(1.9rem,3vw,3rem);color:#f6f8fa;letter-spacing:-.035em;margin:8px 0;line-height:1.14}
+.lens-entry .lens-copy small{color:#e6bc71;letter-spacing:.15em;font-size:12px}.lens-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:17px}.lens-entry .lens-actions .btn-outline{color:#d4f2f2;border-color:#487173;background:transparent}
+.lens-demo{display:block;padding:18px;background:#071417;border:1px solid #355b5b;border-radius:12px;color:#87e6da;text-decoration:none;font:600 14px/1.45 system-ui}.lens-demo:hover,.lens-demo:focus-visible{border-color:#87e6da}.lens-sample{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;margin:12px 0;font:14px/1.4 monospace}.lens-sample div{background:#10272c;padding:10px;border-radius:6px;color:#d8eaea}.lens-sample div:last-child{color:#83e6d6}
+@media(max-width:800px){.portfolio-page .lens-entry{grid-template-columns:1fr;gap:16px}.portfolio-page .main-nav{gap:12px;flex-wrap:wrap}.lens-demo{padding:12px}.lens-actions .btn{padding:10px 12px}}
+</style></head>
 <body class="portfolio-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -76,20 +82,23 @@
     </a>
 
     <nav class="main-nav" aria-label="Primary navigation">
-      <a href="lab.html">Projects</a>
+      <a href="lens/">Free tools</a><a href="lab.html">Projects</a>
       <a href="#evidence">Skills</a>
       <a href="#career">Career</a>
       <a href="#contact">Contact</a>
     </nav>
 
-    <div class="header-actions"><a class="btn btn-primary" href="lens/">Free tools</a><a class="btn btn-outline" href="https://github.com/VIDRARCH">GitHub ↗</a></div>
+    <div class="header-actions"><a class="btn btn-primary" href="lens/workspace/">Workspace</a><a class="btn btn-outline" href="https://github.com/VIDRARCH">GitHub ↗</a></div>
   </header>
 
   <main id="main">
     <section class="master-brand shell" aria-label="VIDRARCH master brand image">
       <img src="assets/vidrarch-master.png" alt="VIDRARCH Security Systems Engineering brand banner — Architect, Defend, Endure" width="2508" height="627" fetchpriority="high">
     </section>
-    <div class="shell lens-entry"><div><strong>Lens · Free browser tools</strong><p>Resize a photo, compare text or convert a file. No sign-in or uploads.</p></div><a class="btn btn-primary" href="lens/">Browse tools →</a></div>
+    <div class="shell lens-entry" id="lens">
+<div class="lens-copy"><small>FEATURED PROJECT</small><h2>Lens Workspace</h2><p>Clean a list, decode text or format data. Combine 166 operations and see results as you type. Everything runs in your browser.</p>
+<div class="lens-actions"><a class="btn btn-primary" href="lens/workspace/">Open Workspace →</a><a class="btn btn-outline" href="lens/">Browse free tools</a></div></div>
+<a class="lens-demo" href="lens/workspace/#plan=%5B%22Remove%20duplicate%20lines%22%2C%22Natural%20sort%22%5D" aria-label="Try removing duplicates and sorting a list in Lens Workspace"><span>Remove duplicates → Sort</span><div class="lens-sample"><div>pear<br>apple<br>pear<br>fig</div><span>→</span><div>apple<br>fig<br>pear</div></div><span>Try this example ↗</span></a></div>
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
         <div class="eyebrow"><span class="status-dot"></span> CALLSIGN // VIDRARCH</div>

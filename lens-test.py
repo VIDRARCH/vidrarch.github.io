@@ -116,11 +116,16 @@ with sync_playwright() as pw:
         errors=[]
         page.on('pageerror',lambda err:errors.append(str(err)))
         page.goto(base+'/')
-        for link in ['Free tools','GitHub']:
+        for link in ['Workspace','Free tools','GitHub']:
             item=page.locator('header a').filter(has_text=link)
             expect(item).to_be_visible()
             box=item.bounding_box()
             assert box['x']+box['width']<=width and box['y']<300,box
+        assert page.evaluate('document.documentElement.scrollWidth')<=width
+        page.click('.lens-demo')
+        expect(page.locator('#answer')).to_have_text('apple\nfig\npear',use_inner_text=True)
+        assert page.locator('#sequence div').count()==2
+        page.goto(base+'/')
         page.locator('header a[href="lens/"]').click()
         assert page.locator('article').count()==12
         page.fill('#lookup','photo')
