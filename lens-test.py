@@ -12,6 +12,7 @@ with sync_playwright() as pw:
         page.on('request',lambda r: requests.append(r.url) if r.url.startswith(('http:', 'https:')) else None)
         page.goto(Path('data-lens.html').resolve().as_uri())
         answer=page.locator('#answer')
+        page.get_by_role('button',name='Inspect',exact=True).click()
         expect(answer).to_contain_text('SHA-256')
         for name,phrase in [('Mask','[EMAIL-1]'),('Compare','Changed'),('Timeline','TIME UNKNOWN'),('Transform','received')]:
             page.get_by_role('button',name=name,exact=True).click()
@@ -33,7 +34,7 @@ with sync_playwright() as pw:
         assert 'UNIQUE_PRIVATE_TEST_395' not in path.read_text()
         copy=path.with_suffix('.html')
         copy.write_bytes(path.read_bytes())
-        page.goto(copy.resolve().as_uri())
+        page.goto(copy.resolve().as_uri()+'#inspect')
         expect(answer).to_contain_text('SHA-256')
         page.get_by_role('button',name='Mask',exact=True).click()
         page.fill('#source','<img src=x onerror=alert(1)>')
@@ -48,10 +49,10 @@ with sync_playwright() as pw:
         expect(page.locator('#body tr')).to_have_count(13)
         page.select_option('#quality','repeat')
         expect(page.locator('#body tr')).to_have_count(1)
-        page.click('#demoSplunk')
-        expect(page.locator('#body')).to_contain_text('Access, portal')
-        page.click('#demoDefender')
-        expect(page.locator('#body')).to_contain_text('FileCreated')
+        page.click('#demoPostcards')
+        expect(page.locator('#body')).to_contain_text('Print, postcard')
+        page.click('#demoStudio')
+        expect(page.locator('#body')).to_contain_text('Sketch')
         page.click('#pasteBtn')
         page.fill('#paste','user,status\nTEST_ONLY_115,success')
         page.click('#process')
@@ -72,6 +73,29 @@ with sync_playwright() as pw:
         page.evaluate("window.dispatchEvent(new Event('pagehide'))")
         assert not page.input_value('#expected')
         expect(page.locator('#actual')).to_contain_text('No file')
+        page.get_by_role('button',name='Transform',exact=True).click()
+        results=page.evaluate("""async()=>{let failures=[];for(const [name,item] of catalog){
+          try{const out=await compose(item.example,[name]);if(typeof out!=='string')failures.push(name)}
+          catch(e){failures.push(name+' '+e.message)}
+        }return [catalog.size,failures]}""")
+        assert results==[166,[]],results
+        page.fill('#source','hello')
+        page.fill('#search','uppercase')
+        page.click('#apply')
+        expect(answer).to_have_text('HELLO')
+        page.click('#append')
+        page.click('#sequence div:first-child button:last-child')
+        assert page.locator('#sequence div').count()==1
+        page.get_by_role('button',name='Diff',exact=True).click()
+        expect(answer).to_contain_text('Moonlight')
+        page.get_by_role('button',name='Image',exact=True).click()
+        import base64
+        png=base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=')
+        page.set_input_files('#imageFile',{'name':'test.png','mimeType':'image/png','buffer':png})
+        expect(page.locator('#downloadImage')).to_be_enabled()
+        with page.expect_download() as converted:
+            page.click('#downloadImage')
+        assert converted.value.path().read_bytes().startswith(b'\x89PNG')
         assert not errors,errors
         assert not requests,requests
         print(width,'passed')

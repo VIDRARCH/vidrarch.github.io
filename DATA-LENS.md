@@ -18,17 +18,14 @@ Run node check.cjs, python lens-test.py and python lab-test.py with Node 22+ and
 
 Reusable code is covered by [LICENSE-CODE](LICENSE-CODE). Branding remains subject to [TRADEMARKS.md](TRADEMARKS.md). The reference project maintains its own [license](https://github.com/gchq/CyberChef/blob/master/LICENSE).
 
-## Event explorer · 2026–27
+## Universal toolkit
 
-[Open the explorer](https://vidrarch.github.io/data-lens.html#events). Start with the Entra example. Select Failure, choose an account in Frequent values, then change All outcomes back on to see nearby successful events for that account. Select the record number to compare normalized time with the source timestamp. Reset filters to restore the full set. Try the other samples to see how field mapping changes.
+Start at [the directory](https://vidrarch.github.io/lens/) or [open the workspace](https://vidrarch.github.io/data-lens.html). The workspace runs without third-party scripts. The directory and portfolio links require a connection. To work disconnected, download the offline copy from the workspace.
 
-UTF-8 CSV and TSV need a header. JSON supports object arrays, individual records, common results/value/records wrappers and JSON Lines. Maximum 2 MiB, 10,000 rows, 256 columns and 180,000 cells. Nested objects expand one level. Arrays and deeper objects are omitted. Repeats compare retained scalar fields, so records with different omitted data may appear identical. Quote large IDs. Confirm the mapping and result semantics for each source. Failure counts describe recorded outcomes only. Time buckets cover the filtered selection. Invalid or ambiguous timestamps remain visible in the table.
+Search 166 operations with Ctrl/Cmd K in Transform. Run tool replaces the sequence. Add step appends to it. Load demo replaces the current source. Reorder with drag or arrow buttons, select a step for its intermediate result and run the full sequence with Ctrl/Cmd Enter. Share only step names via a link or a plan file. Opening a shared link runs built-in sample data. An incompatible step may need a different input.
 
-Verify uses original file bytes up to 64 MiB. Compare against an independently obtained checksum. Text transforms use a separate 256 KiB editor. No accounts, saved cases, uploads or result downloads. Switching tasks drops current input and output. Clear all also resets the plan. Inactivity and page exit trigger best-effort cleanup. Browser suspension can delay timers. This is no guarantee of secure erasure. Keep workplace material out of both hosted and offline copies. Only use public or synthetic examples.
+Text is limited to 256 KiB per stage and 12 steps. Diff compares by line position. JSON to YAML uses the JSON-compatible flow subset of YAML 1.2. XML structure output omits node type details. Numbers and unit conversions use floating-point arithmetic. Treat CSVs as text, as spreadsheet software can evaluate formulas.
 
-### Design references
+Events accepts UTF-8 CSV, TSV, JSON or JSON Lines up to 2 MiB, 10,000 records, 256 fields and 180,000 cells. Check the mapping. Arrays and deeply nested fields are omitted. Repeats compare retained scalar values. Verify hashes original file bytes up to 64 MiB. Images accept JPEG, PNG and WebP up to 12 MiB and 30 megapixels, subject to browser limits. Redrawing a single frame discards original EXIF data. Inspect the image itself before sharing.
 
-- [Microsoft sign-in fields](https://learn.microsoft.com/en-us/azure/azure-monitor/reference/tables/signinlogs)
-- [Defender device events](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-deviceevents-table)
-- [OpenRefine facets](https://openrefine.org/docs/manual/facets)
-- [Splunk exports](https://help.splunk.com/en/splunk-enterprise/search/search-manual/9.4/export-search-results/export-data-using-splunk-web)
+Use public or synthetic examples. No saved cases or input history. Changing tasks clears inputs. Idle and page exit cleanup are best effort. Browser suspension, clipboard, extensions and local downloads are outside Lens control. No secure erasure guarantee.
