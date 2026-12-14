@@ -1,13 +1,7 @@
-# Security Policy
+# Reporting a security concern
 
-This repository is a public professional portfolio. It must not contain production secrets, internal architecture, incident evidence, live credentials, or organization-specific defensive details.
+Please use a private message on [LinkedIn](https://www.linkedin.com/in/ricardo-frontera-9a234610) to report a concern. Include the affected page, browser and a short description using synthetic examples.
 
-If sensitive information is accidentally committed:
+Do not post credentials, private files, personal data or sensitive screenshots in issues or pull requests. If a credential has been exposed, revoke or rotate it through its provider.
 
-1. Remove the material from the working tree immediately.
-2. Rotate/revoke any exposed secret or credential; deleting a Git commit is not sufficient.
-3. Remove the sensitive material from Git history before republishing.
-4. Treat screenshots and binary files as sensitive until reviewed.
-5. Follow the affected organization's incident / exposure process where applicable.
-
-Do not open a public GitHub issue containing the sensitive value itself.
+Lens processes input locally. Use only non-sensitive data. Browser extensions, clipboard history, downloads and session recovery are outside its control.

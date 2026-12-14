@@ -1,12 +1,12 @@
-# Data Lens · implementation record
+# Lens · Browser tools
 
-Ricardo Frontera · VIDRARCH Engineering Lab
+[Choose a tool](https://vidrarch.github.io/lens/) · [Advanced workspace](https://vidrarch.github.io/data-lens.html)
 
-## Origin and scope
+## Design
 
-The brief referenced [GCHQ’s CyberChef](https://gchq.github.io/CyberChef/) as an example of composing browser transformations. The public interface and documentation were reviewed to understand that idea. This project includes no CyberChef source, branding, icons, examples, recipes, documentation text, or bundled dependencies. This is an independent project without endorsement or affiliation.
+Lens is an independent VIDRARCH project. [GCHQ’s CyberChef](https://gchq.github.io/CyberChef/) inspired the idea of composing transformations in a browser. Lens uses its own interface, examples and implementation. There is no affiliation or endorsement.
 
-The implementation uses the VIDRARCH palette and task-oriented navigation, native text codecs, Web Crypto and the browser DOM. No private application files are bundled. The standalone advanced application is data-lens.html. Simple task pages share lens/tools.js and run directly in the page. The offline download serializes the initial interface before case data is entered. Plans persist only a bounded list of allowlisted transformation names. Data is never encoded into share links.
+The standalone advanced application is data-lens.html. Simple task pages share lens/tools.js and run directly in the page. The offline download serializes the initial interface before input is entered. Plans persist only a bounded list of allowlisted transformation names. Data is never encoded into share links.
 
 ## Limits
 
@@ -16,7 +16,7 @@ Use synthetic or non-sensitive UTF-8 text. Identifier masking is heuristic and r
 
 Run node check.cjs, python lens-test.py and python lab-test.py with Node 22+ and Playwright Chromium. If editing the inline script, recalculate its SHA-256 CSP digest over the exact UTF-8 text between the script tags. Keep scripts and fonts local. Before adding external code or assets, record the source, version, license and notices and review the terms before distribution.
 
-Reusable code is covered by [LICENSE-CODE](LICENSE-CODE). Branding remains subject to [TRADEMARKS.md](TRADEMARKS.md). The reference project maintains its own [license](https://github.com/gchq/CyberChef/blob/master/LICENSE).
+Reusable code is covered by [LICENSE-CODE](LICENSE-CODE). Branding remains subject to [TRADEMARKS.md](TRADEMARKS.md). 
 
 ## Universal toolkit
 

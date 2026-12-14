@@ -12,10 +12,12 @@ REQUIRED = [
     'index.html', 'recruiter.html', 'styles.css', 'app.js', 'site.config.js',
     'assets/vidrarch-logo-lockup.png', 'assets/vidrarch-emblem.png',
     'assets/vidrarch-favicon.png', 'assets/vidrarch-og.png',
-    'assets/vidrarch-linkedin-banner.png',
+    'assets/vidrarch-master.png', 'Ricardo-Frontera-Resume.pdf',
     '.github/workflows/pages.yml', '.github/workflows/validate.yml',
     '.github/dependabot.yml', 'robots.txt', 'sitemap.xml',
-    'TRADEMARKS.md', 'BRAND-PROTECTION.md', 'PUBLIC-SAFETY-CHECKLIST.md'
+    'TRADEMARKS.md', 'LICENSE', 'LICENSE-CODE', 'README.md', 'SECURITY.md',
+    'lab.html', 'lab.js', 'data-lens.html', 'lens/index.html', 'lens/tools.js',
+    '404.html', 'manifest.webmanifest', 'DATA-LENS.md'
 ]
 
 class LinkParser(HTMLParser):
@@ -44,7 +46,7 @@ def main() -> int:
         if not (ROOT / rel).exists():
             errors.append(f'missing required file: {rel}')
 
-    for html in [ROOT/'index.html', ROOT/'recruiter.html', ROOT/'404.html', ROOT/'lab.html', ROOT/'data-lens.html']:
+    for html in sorted(ROOT.rglob('*.html')):
         if not html.exists():
             continue
         parser = LinkParser()
@@ -53,7 +55,9 @@ def main() -> int:
             if not is_local(ref):
                 continue
             clean = ref.split('?',1)[0].split('#',1)[0]
-            target = (html.parent / clean).resolve()
+            target = ((ROOT if clean.startswith('/') else html.parent) / clean.lstrip('/')).resolve()
+            if target.is_dir():
+                target = target / 'index.html'
             try:
                 target.relative_to(ROOT)
             except ValueError:
@@ -63,10 +67,10 @@ def main() -> int:
                 errors.append(f'{html.name}: missing local reference: {ref}')
 
     # Basic accidental-secret patterns. Heuristic only; manual review is still required.
-    text_exts = {'.html','.js','.css','.md','.txt','.xml','.yml','.yaml','.json','.webmanifest','.spl','.kql'}
+    text_exts = {'.py','.cjs','.html','.js','.css','.md','.txt','.xml','.yml','.yaml','.json','.webmanifest','.spl','.kql'}
     combined = ''
     for p in ROOT.rglob('*'):
-        if p.is_file() and (p.suffix.lower() in text_exts or p.name in {'CNAME','LICENSE'}):
+        if '.git' not in p.parts and p.is_file() and (p.suffix.lower() in text_exts or p.name in {'CNAME','LICENSE'}):
             try:
                 combined += '\n' + p.read_text(encoding='utf-8', errors='ignore')
             except Exception:
@@ -87,11 +91,20 @@ def main() -> int:
     if private_ip.search(combined):
         warnings.append('private IPv4 literal found; verify it is only an example and not production data')
 
-    cfg = (ROOT/'site.config.js').read_text(encoding='utf-8') if (ROOT/'site.config.js').exists() else ''
-    if 'siteUrl: ""' in cfg:
-        warnings.append('siteUrl is blank; run tools/configure_portfolio.py before public launch')
-    if re.search(r'github:\s*"https://github\.com/vidrarch"', cfg):
-        warnings.append('GitHub link points to @vidrarch; confirm you have claimed the handle before launch')
+    from xml.etree import ElementTree
+    from urllib.parse import urlparse
+    for loc in ElementTree.parse(ROOT/'sitemap.xml').iterfind('.//{*}loc'):
+        url = urlparse(loc.text or '')
+        page = ROOT / url.path.lstrip('/')
+        if page.is_dir():
+            page = page / 'index.html'
+        if url.netloc != 'vidrarch.github.io' or not page.is_file():
+            errors.append(f'invalid sitemap entry: {loc.text}')
+
+    for doc in ROOT.rglob('*.md'):
+        for link in re.findall(r'\]\(([^)]+)\)', doc.read_text(encoding='utf-8')):
+            if is_local(link) and not (doc.parent / link.split('#')[0]).exists():
+                errors.append(f'{doc.name}: broken link to {link}')
 
     if errors:
         print('VALIDATION FAILED')

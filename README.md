@@ -1,98 +1,32 @@
-# VIDRARCH™ // Security Systems Engineering
+[![VIDRARCH — Architect. Defend. Endure.](assets/vidrarch-master.png)](https://vidrarch.github.io/)
 
-**Professional portfolio: Ricardo Frontera | Security Systems Engineer**
+# VIDRARCH™ · Ricardo Frontera
 
-Cybersecurity Architecture · Enterprise Engineering · Operational Resilience
+**Security Systems Engineer** · [Portfolio](https://vidrarch.github.io/) · [GitHub](https://github.com/VIDRARCH) · [Professional summary](https://vidrarch.github.io/recruiter.html)
 
-**Architect. Defend. Endure.**  
-**Strength without noise. Proof through engineering.**
+I build browser tools and interactive examples that make technical tasks easier to understand.
 
-This is the production-ready GitHub Pages portfolio for VIDRARCH: an evidence-led security-systems-engineering brand designed to be useful to technical leaders, hiring managers, and recruiters without publishing sensitive production details.
+## [Lens · Free browser tools](https://vidrarch.github.io/lens/)
 
-## Brand assets
+Start with a task. Each tool runs in your browser without an account or file upload.
 
-- `assets/vidrarch-logo-lockup.png` — official selected primary logo lockup
-- `assets/vidrarch-emblem.png` — compact emblem derived from the official lockup
-- `assets/vidrarch-favicon.png` — site/favicon mark
-- `assets/vidrarch-avatar-256.png` — GitHub/social avatar
-- `assets/vidrarch-emblem-monochrome.png` — monochrome print/document version
-- `assets/vidrarch-linkedin-banner.png` — **final LinkedIn banner selected by the owner**
-- `assets/vidrarch-og.png` — OpenGraph/social sharing card
+- [Resize a photo](https://vidrarch.github.io/lens/image/) and save it as JPG, PNG or WebP.
+- [Compare two texts](https://vidrarch.github.io/lens/text-diff/) to see which lines changed.
+- [Format JSON](https://vidrarch.github.io/lens/json-formatter/) to make a dense block of data readable.
+- [Check a file](https://vidrarch.github.io/lens/verify/) against a publisher’s checksum.
 
-## Site
+For multi-step tasks, [open the advanced workspace](https://vidrarch.github.io/data-lens.html). Share a sequence of operations without including your input, or download a clean copy for offline use.
 
-- `index.html` — interactive engineering-console portfolio
-- `recruiter.html` — concise recruiter/hiring-manager brief
-- `case-studies/` — public-safe engineering evidence
-- `github-profile/README.md` — GitHub profile README
-- `repo-starters/` — four proof-of-work repository starters
+[How Lens works and its limits](DATA-LENS.md)
 
-## Protection and launch
+## [Engineering lab](https://vidrarch.github.io/lab.html)
 
-Read these before publishing:
+Try six interactive exercises using synthetic data. Change an observation, see how the conclusion changes, and follow the link to the code behind it.
 
-1. `CLAIM-FIRST.md`
-2. `NAME-CLEARANCE-REPORT.md`
-3. `BRAND-PROTECTION.md`
-4. `GITHUB-HARDENING.md`
-5. `PUBLIC-SAFETY-CHECKLIST.md`
-6. `TRADEMARKS.md`
+[Read the case studies](case-studies/) · [Explore the projects](https://github.com/VIDRARCH?tab=repositories)
 
-## Fast launch
+## Privacy and licensing
 
-### 1. Claim the name first
+Use public or synthetic examples. Keep private data out of issues and screenshots. See the [security policy](SECURITY.md).
 
-Claim the GitHub username `vidrarch` and register your preferred domain **before** announcing the brand. Availability changes in real time.
-
-### 2. Create the Pages repository
-
-Create:
-
-```text
-vidrarch.github.io
-```
-
-Keep it private until the core handles/domain are secured.
-
-### 3. Configure the site
-
-```bash
-python tools/configure_portfolio.py \
-  --github-handle vidrarch \
-  --site-url https://vidrarch.github.io
-```
-
-When you own a custom domain, run the script again with the custom URL and `--custom-domain`.
-
-### 4. Validate
-
-```bash
-python tools/validate.py
-node --check app.js
-node --check site.config.js
-```
-
-### 5. Push
-
-```bash
-git init
-git add .
-git commit -m "Launch VIDRARCH security engineering portfolio"
-git branch -M main
-git remote add origin https://github.com/vidrarch/vidrarch.github.io.git
-git push -u origin main
-```
-
-### 6. Enable Pages
-
-GitHub → **Settings → Pages → Build and deployment → GitHub Actions**.
-
-The included workflow validates the site before deployment.
-
-## Licensing
-
-Reusable site code is under `LICENSE-CODE` (MIT). Brand assets and personal portfolio content are **not** licensed by that MIT grant. See `LICENSE` and `TRADEMARKS.md`.
-
-## Public-safety rule
-
-Never publish credentials, secrets, private keys, internal IPs/hostnames, tenant IDs, live vulnerability evidence, detection blind spots, incident evidence, or non-public architecture.
+The [MIT license](LICENSE-CODE) covers reusable code. [Portfolio content and artwork](LICENSE) and [VIDRARCH branding](TRADEMARKS.md) have separate terms.
