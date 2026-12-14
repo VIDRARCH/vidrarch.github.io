@@ -1,12 +1,12 @@
 # Lens · Browser tools
 
-[Choose a tool](https://vidrarch.github.io/lens/) · [Advanced workspace](https://vidrarch.github.io/data-lens.html)
+[Choose a tool](https://vidrarch.github.io/lens/) · [Advanced workspace](https://vidrarch.github.io/lens/workspace/)
 
 ## Design
 
 Lens is an independent VIDRARCH project. [GCHQ’s CyberChef](https://gchq.github.io/CyberChef/) inspired the idea of composing transformations in a browser. Lens uses its own interface, examples and implementation. There is no affiliation or endorsement.
 
-The standalone advanced application is data-lens.html. Simple task pages share lens/tools.js and run directly in the page. The offline download serializes the initial interface before input is entered. Plans persist only a bounded list of allowlisted transformation names. Data is never encoded into share links.
+The standalone advanced application is lens/workspace/index.html. Simple task pages share lens/tools.js and run directly in the page. The offline download serializes the initial interface before input is entered. Plans persist only a bounded list of allowlisted transformation names. Data is never encoded into share links.
 
 ## Limits
 
@@ -20,9 +20,9 @@ Reusable code is covered by [LICENSE-CODE](LICENSE-CODE). Branding remains subje
 
 ## Universal toolkit
 
-Choose a task in [the directory](https://vidrarch.github.io/lens/) or [open the advanced workspace](https://vidrarch.github.io/data-lens.html). The workspace runs without third-party scripts. The directory and portfolio links require a connection. To work disconnected, download the offline copy from the workspace.
+Choose a task in [the directory](https://vidrarch.github.io/lens/) or [open the advanced workspace](https://vidrarch.github.io/lens/workspace/). The workspace runs without third-party scripts. The directory and portfolio links require a connection. To work disconnected, download the offline copy from the workspace.
 
-Search 166 operations with Ctrl/Cmd K in Transform. Run tool replaces the sequence. Add step appends to it. Load demo replaces the current source. Reorder with drag or arrow buttons, select a step for its intermediate result and run the full sequence with Ctrl/Cmd Enter. Share only step names via a link or a plan file. Opening a shared link runs built-in sample data. An incompatible step may need a different input.
+Search 166 operations with Ctrl/Cmd K. In Run one mode, select an operation or press Enter to replace the workflow. Choose Add steps to build a sequence, or drag an operation into the workflow. Pick a ready-made workflow to apply several steps at once. Select a step to preview its output. Live preview runs after edits up to 64 KiB. For larger input or manual mode use Ctrl/Cmd Enter. Shared links contain step names and open with sample data.
 
 Text is limited to 256 KiB per stage and 12 steps. Diff compares by line position. JSON to YAML uses the JSON-compatible flow subset of YAML 1.2. XML structure output omits node type details. Numbers and unit conversions use floating-point arithmetic. Treat CSVs as text, as spreadsheet software can evaluate formulas.
 

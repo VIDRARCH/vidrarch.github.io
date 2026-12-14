@@ -10,7 +10,7 @@ with sync_playwright() as pw:
         requests=[]
         page.on('pageerror',lambda err:errors.append(str(err)))
         page.on('request',lambda r: requests.append(r.url) if r.url.startswith(('http:', 'https:')) else None)
-        page.goto(Path('data-lens.html').resolve().as_uri())
+        page.goto(Path('lens/workspace/index.html').resolve().as_uri())
         answer=page.locator('#answer')
         page.get_by_role('button',name='Inspect',exact=True).click()
         expect(answer).to_contain_text('SHA-256')
@@ -18,11 +18,12 @@ with sync_playwright() as pw:
             page.get_by_role('button',name=name,exact=True).click()
             expect(answer).to_contain_text(phrase)
             assert page.evaluate('document.documentElement.scrollWidth')<=width
-        page.click('#sequence button:first-child')
+        page.locator('#sequence button').first.click()
         expect(page.locator('#foot')).to_contain_text('step 1')
         page.fill('#source','UNIQUE_PRIVATE_TEST_395')
         assert page.is_disabled('#copy')
         with page.expect_download() as dl:
+            page.click('#planMore summary')
             page.click('#savePlan')
         data=json.loads(dl.value.path().read_text())
         assert data=={'format':'vidrarch-lens-1','actions':['Decode Base64','Format JSON']}
@@ -126,7 +127,7 @@ with sync_playwright() as pw:
         expect(page.locator('article:visible')).to_have_count(1)
         page.fill('#lookup','uppercase')
         page.get_by_role('link',name='Uppercase',exact=True).click()
-        expect(page.locator('#result')).to_have_text('BLUE SKY 42')
+        expect(page.locator('#answer')).to_have_text('BLUE SKY 42')
         for slug,phrase in [('units','107.6'),('clean-link','?id=7#reviews'),('writing','afternoon'),('base64','Hello'),('json-formatter','Ocean'),('hash-generator','ba7816bf'),('uuid-generator','-'),('csv-to-json','pear'),('timestamp-converter','2023-11-14'),('text-diff','Meet at 4'),('image','pixels'),('verify','ba7816bf')]:
             page.goto(base+'/lens/')
             page.locator('.cards a[href="'+slug+'/"]').click()
@@ -165,6 +166,31 @@ with sync_playwright() as pw:
             expect(page.locator('#out')).to_be_hidden()
         page.goto(base+'/data-lens.html#plan=%5B%22Uppercase%22%5D')
         expect(page.locator('#answer')).to_have_text('BLUE SKY 42')
+        assert '/lens/workspace/' in page.url
+        page.fill('#source','  moon  ')
+        expect(page.locator('#answer')).to_contain_text('MOON')
+        page.click('#chainMode')
+        page.fill('#search','Trim each line')
+        page.press('#search','Enter')
+        expect(page.locator('#answer')).to_have_text('MOON')
+        assert page.locator('#sequence div').count()==2
+        page.uncheck('#live')
+        page.fill('#source','earth')
+        expect(page.locator('#copy')).to_be_disabled()
+        page.click('#execute')
+        expect(page.locator('#answer')).to_have_text('EARTH')
+        page.check('#live')
+        page.fill('#source','pear\npear\napple')
+        page.select_option('#starters','0')
+        expect(page.locator('#answer')).to_have_text('apple\npear')
+        page.click('#emptyPlan')
+        expect(page.locator('#sequence div')).to_have_count(0)
+        page.fill('#search','')
+        page.select_option('#group','Hash')
+        expect(page.locator('#libraryList button')).to_have_count(3)
+        page.locator('#libraryList button').first.drag_to(page.locator('#sequence'))
+        expect(page.locator('#sequence div')).to_have_count(1)
+        assert page.evaluate('document.documentElement.scrollWidth')<=width
         assert not errors,errors
         page.close()
     browser.close()

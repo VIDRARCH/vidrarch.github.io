@@ -1,5 +1,5 @@
 const test=require('node:assert/strict');
-const logic=require('node:fs').readFileSync('data-lens.html','utf8').split('<script>')[1].split('const pristine=')[0];
+const logic=require('node:fs').readFileSync('lens/workspace/index.html','utf8').split('<script>')[1].split('const pristine=')[0];
 const {steps,analyze,compose,validPlan,readRows,project,detect,summarize}=new Function(logic+';return {steps,analyze,compose,validPlan,readRows,project,detect,summarize}')();
 (async()=>{
  const inputs=['YWJj','🌊','a%20b','X Y','{"a":1}','{"a":1}','example@example.test','https://example.test/','café',' c ','x\nx','b\na','abc','616263','1700000000','abc','abc','abc'];

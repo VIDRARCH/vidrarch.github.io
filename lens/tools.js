@@ -417,6 +417,77 @@ add('Time','UTC to RFC 1123','2026-01-01T00:00:00Z',s=>{const x=moment(s);requir
 const oldExamples=['SGVsbG8=','Hello','hello%20world','hello world',sampleObject,sampleObject,'hello@example.test','https://example.org','café','  tea  ',list,list,'Hello','4869','1700000000','abc','abc','abc','name,qty\npear,2','name\tqty\npear\t2',sampleObject,'[1,2]',sampleObject,'[{"time":"2026-01-01T00:00:00Z"}]','116444736000000000','2026-01-01T00:00:00Z','?page=1',list,'a\n\nb','hello@example.test','192.0.2.1','a'.repeat(64),'"hello"','hello'];
 const names=[...steps.keys()];
 oldExamples.forEach((example,i)=>catalog.set(names[i],{example,group:['Encoding','Encoding','Encoding','Encoding','Data','Data','Privacy','Privacy','Text','Lines','Lines','Lines','Encoding','Encoding','Time','Hash','Hash','Hash','Data','Data','Data','Data','Data','Data','Time','Time','Data','Lines','Lines','Extract','Extract','Extract','Encoding','Encoding'][i]}));
+let pending,chain=false;
+const starters=[
+ ['Clean and sort a list',['Trim each line','Remove blank lines','Remove duplicate lines','Natural sort'],'  Plum\nApple\nPlum\n\n Pear '],
+ ['Read encoded JSON',['Decode Base64','Format JSON'],examples.Transform[2]],
+ ['Table to JSON Lines',['CSV to JSON','Array to JSON Lines'],'fruit,qty\nPlum,2\nPear,3'],
+ ['Tidy a web address',['URL parameters to JSON','Format JSON'],'https://example.org/?fruit=pear&count=2'],
+ ['Make a page slug',['Remove diacritics','URL slug'],'Café by the Sea'],
+ ['Prepare a sample',['Mask common identifiers','Make URLs inactive'],'Email sam@example.test at https://example.org/']
+];
+starters.forEach(([name],i)=>by('starters').add(new Option(name,String(i))));
+by('starters').onchange=()=>{
+ const selected=by('starters').value;if(!selected)return;
+ const [,actions,example]=starters[+selected];by('starters').value='';
+ if(!by('source').value||by('source').dataset.sample==='yes'){by('source').value=example;by('source').dataset.sample='yes'}
+ preset([...actions],false);setChain(true)
+};
+function setChain(on){
+ chain=on;
+ by('replaceMode').setAttribute('aria-pressed',String(!on));
+ by('chainMode').setAttribute('aria-pressed',String(on));
+ by('libraryList').classList.toggle('chain',on);
+}
+by('replaceMode').onclick=()=>setChain(false);
+by('chainMode').onclick=()=>setChain(true);
+function schedule(){
+ reset();
+ if(task==='Transform'&&plan.length&&by('source').value&&by('live').checked){
+  if(sizeOf(by('source').value)>65536){message('Large input. Select Run workflow to update the result.');return}
+  pending=setTimeout(()=>run(),230)
+ }
+}
+by('live').onchange=schedule;
+by('emptyPlan').onclick=()=>{plan=[];renderPlan();schedule();setChain(false)};
+function appendAction(name){
+ if(!steps.has(name))return;
+ if(plan.length>=12)return message('Maximum 12 steps. Remove a step before adding another.',true);
+ plan.push(name);setChain(true);renderPlan();schedule()
+}
+by('sequence').ondrop=e=>{
+ const name=e.dataTransfer.getData('application/x-lens-operation');
+ if(!steps.has(name))return;
+ e.preventDefault();e.stopPropagation();appendAction(name)
+};
+function pickOperation(name){
+ if(chain)appendAction(name);
+ else{plan=[name];renderPlan();run()}
+}
+function displayItems(items){
+ const box=by('libraryList');box.replaceChildren();box.scrollTop=0;
+ const filtered=!!(by('search').value||by('group').value);
+ by('library').classList.toggle('filtered',filtered);
+ const groups=new Map();
+ const common=['Format JSON','Decode Base64','Encode Base64','Remove duplicate lines','CSV to JSON','Decode URL component','SHA-256','Unix time to UTC'];
+ if(!filtered)groups.set('Popular',common);
+ for(const n of items){
+  if(!filtered&&common.includes(n))continue;
+  const g=catalog.get(n).group;
+  if(!groups.has(g))groups.set(g,[]);
+  groups.get(g).push(n)
+ }
+ for(const [g,list] of groups){
+  el(box,'small',g.toUpperCase());
+  for(const n of list){
+   const b=button(box,n,()=>pickOperation(n));b.draggable=true;
+   b.title='Example input · '+catalog.get(n).example.slice(0,75);
+   b.ondragstart=e=>e.dataTransfer.setData('application/x-lens-operation',n)
+  }
+ }
+ if(!items.length)el(box,'p','No matches. Try fewer words or another category.');
+}
+
 const get=id=>document.getElementById(id),route=document.body.dataset.route;
 const presets={units:names.filter(n=>catalog.get(n).group==='Units'),writing:['Trim each line','Remove duplicate lines','Collapse whitespace','Remove blank lines','Natural sort','Number lines','Title case','Lowercase','Uppercase'],base64:['Decode Base64','Encode Base64'],'json-formatter':['Format JSON','Minify JSON','Sort JSON keys','JSON keys'],'csv-to-json':['CSV to JSON','JSON array to CSV','TSV to JSON','JSON array to TSV'],'uuid-generator':['UUID v4'],'hash-generator':['SHA-256','SHA-384','SHA-512'],'timestamp-converter':['Unix time to UTC','UTC to Unix seconds']};
 if(route==='home'){
@@ -435,12 +506,12 @@ if(route==='home'){
    if(!a.hidden)found++;
   }
   for(const name of names.slice().sort()){
+   if(!q||matches.childElementCount>=6)break;
    if(!name.toLowerCase().includes(q))continue;
-   const a=document.createElement('a');a.textContent=name;a.href=targets.has(name)?targets.get(name)+'/':'tool/#'+encodeURIComponent(name);matches.append(a)
+   const a=document.createElement('a');a.textContent=name;a.href='workspace/#op='+encodeURIComponent(name);matches.append(a)
   }
   get('more').hidden=!matches.childElementCount;
-  get('more').open=!!q&&!found;
-  get('more').querySelector('summary').textContent=q?'Matching operations ('+matches.childElementCount+')':'Browse all '+names.length+' operations';
+
   get('empty').textContent=found||matches.childElementCount?'':'No match. Try a shorter word or clear your search.'
  }
  get('lookup').oninput=()=>{active='All';for(const b of document.querySelectorAll('.filters button'))b.setAttribute('aria-pressed',String(b.textContent==='All'));filter()};filter()

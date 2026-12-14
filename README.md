@@ -15,7 +15,7 @@ Start with a task. Each tool runs in your browser without an account or file upl
 - [Format JSON](https://vidrarch.github.io/lens/json-formatter/) to make a dense block of data readable.
 - [Check a file](https://vidrarch.github.io/lens/verify/) against a publisher’s checksum.
 
-For multi-step tasks, [open the advanced workspace](https://vidrarch.github.io/data-lens.html). Share a sequence of operations without including your input, or download a clean copy for offline use.
+For multi-step tasks, [open the advanced workspace](https://vidrarch.github.io/lens/workspace/). Share a sequence of operations without including your input, or download a clean copy for offline use.
 
 [How Lens works and its limits](DATA-LENS.md)
 
