@@ -109,20 +109,37 @@ Thread(target=server.serve_forever,daemon=True).start()
 base='http://127.0.0.1:'+str(server.server_port)
 with sync_playwright() as pw:
     browser=pw.chromium.launch()
-    page=browser.new_page(viewport={'width':375,'height':850})
-    page.set_default_timeout(5000)
-    page.goto(base+'/lens/')
-    assert page.locator('article').count()==9
-    for slug,tool in [('base64','Decode Base64'),('json-formatter','Format JSON'),('hash-generator','SHA-256'),('uuid-generator','UUID v4'),('csv-to-json','CSV to JSON'),('timestamp-converter','Unix time to UTC'),('text-diff','Diff'),('image','Image'),('verify','Verify')]:
-        page.goto(base+'/lens/'+slug+'/')
-        app=page.frame_locator('iframe')
-        if tool in ['Image','Verify','Diff']:
-            expect(app.get_by_role('button',name=tool,exact=True)).to_have_attribute('aria-pressed','true')
-        else:
-            expect(app.locator('#choice')).to_have_value(tool)
-            expect(app.locator('#copy')).to_be_enabled()
-        assert page.evaluate('document.documentElement.scrollWidth')<=375
-    page.goto(base+'/data-lens.html#plan=%5B%22Uppercase%22%5D')
-    expect(page.locator('#answer')).to_have_text('BLUE SKY 42')
+    for width in (375,1280):
+        page=browser.new_page(viewport={'width':width,'height':850})
+        page.set_default_timeout(6000)
+        errors=[]
+        page.on('pageerror',lambda err:errors.append(str(err)))
+        page.goto(base+'/')
+        for link in ['Free tools','GitHub']:
+            item=page.locator('header a').filter(has_text=link)
+            expect(item).to_be_visible()
+            box=item.bounding_box()
+            assert box['x']+box['width']<=width and box['y']<300,box
+        page.locator('header a[href="lens/"]').click()
+        assert page.locator('article').count()==9
+        page.fill('#lookup','photo')
+        expect(page.locator('article:visible')).to_have_count(1)
+        page.fill('#lookup','uppercase')
+        page.get_by_role('link',name='Uppercase',exact=True).click()
+        expect(page.locator('#result')).to_have_text('BLUE SKY 42')
+        for slug,phrase in [('base64','Hello'),('json-formatter','Ocean'),('hash-generator','ba7816bf'),('uuid-generator','-'),('csv-to-json','pear'),('timestamp-converter','2023-11-14'),('text-diff','Meet at 4'),('image','pixels'),('verify','ba7816bf')]:
+            page.goto(base+'/lens/')
+            page.locator('a[href="'+slug+'/"]').click()
+            if slug in ['image','verify']:
+                page.set_input_files('#file',{'name':'test.png','mimeType':'image/png','buffer':png if slug=='image' else b'abc'})
+            page.click('#run' if slug in ['image','verify','uuid-generator'] else '#demo')
+            expect(page.locator('#notice' if slug=='image' else '#result')).to_contain_text(phrase)
+            assert page.evaluate('document.documentElement.scrollWidth')<=width,slug
+            page.click('#clear')
+            expect(page.locator('#out')).to_be_hidden()
+        page.goto(base+'/data-lens.html#plan=%5B%22Uppercase%22%5D')
+        expect(page.locator('#answer')).to_have_text('BLUE SKY 42')
+        assert not errors,errors
+        page.close()
     browser.close()
 server.shutdown()

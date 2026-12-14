@@ -48,7 +48,7 @@
     ]
   }
   </script>
-</head>
+<style>.lens-entry{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:20px 24px;margin:16px auto;border:1px solid #496063;background:#0e242a;border-radius:16px;color:#f1fcfa}.lens-entry strong{font-size:1.3rem}.lens-entry p{margin:6px 0 0;color:#bfd2d6;line-height:1.5}.portfolio-page .header-actions .btn{white-space:nowrap}@media(max-width:600px){.portfolio-page .site-header{justify-content:space-between}.portfolio-page .header-actions .btn{font-size:13px;padding:9px}.portfolio-page .main-nav{justify-content:space-between}.lens-entry{padding:16px}}</style></head>
 <body class="portfolio-page">
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -76,31 +76,26 @@
     </a>
 
     <nav class="main-nav" aria-label="Primary navigation">
-      <a href="#mission">Mission</a>
-      <a href="#evidence">Evidence</a>
-      <a href="#systems">Systems</a>
+      <a href="lab.html">Projects</a>
+      <a href="#evidence">Skills</a>
       <a href="#career">Career</a>
       <a href="#contact">Contact</a>
     </nav>
 
-    <div class="header-actions">
-      <button class="btn btn-ghost" id="commandButton" type="button" aria-label="Open command palette">⌘ K</button>
-      <button class="btn btn-ghost" id="viewToggle" type="button" aria-pressed="false">Recruiter View</button>
-      <a class="btn btn-primary" href="recruiter.html">Recruiter Brief</a>
-    </div>
+    <div class="header-actions"><a class="btn btn-primary" href="lens/">Free tools</a><a class="btn btn-outline" href="https://github.com/VIDRARCH">GitHub ↗</a></div>
   </header>
 
   <main id="main">
     <section class="master-brand shell" aria-label="VIDRARCH master brand image">
       <img src="assets/vidrarch-master.png" alt="VIDRARCH Security Systems Engineering brand banner — Architect, Defend, Endure" width="2508" height="627" fetchpriority="high">
     </section>
+    <div class="shell lens-entry"><div><strong>Lens · Free browser tools</strong><p>Resize a photo, compare text or convert a file. No sign-in or uploads.</p></div><a class="btn btn-primary" href="lens/">Browse tools →</a></div>
     <section class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
         <div class="eyebrow"><span class="status-dot"></span> CALLSIGN // VIDRARCH</div>
-        <p class="hero-code">STRENGTH WITHOUT NOISE // PROOF THROUGH ENGINEERING</p>
+        
         <h1 id="hero-title">Architect.<br><span>Defend.</span><br>Endure.</h1>
-        <p class="hero-lede">Enterprise security systems engineering across SIEM, Microsoft security, identity, endpoint, PKI, cloud, network visibility, vulnerability management, and operational resilience.</p>
-        <p class="hero-sub">From infrastructure operations to security engineering: a focus on deployable controls, measurable validation, reliable operations and clear technical documentation.</p>
+        <p class="hero-lede">I’m Ricardo Frontera, a Security Systems Engineer. I build tools that make everyday data tasks easier.</p>
 
         <div class="identity-card">
           <div class="identity-glyph">VF</div>
@@ -112,16 +107,7 @@
           </div>
         </div>
 
-        <div class="hero-actions">
-          <a class="btn btn-outline btn-large" href="lab.html">Engineering Lab ↗</a>
-          <a class="btn btn-primary btn-large" href="#evidence">Explore Engineering Expertise</a>
-          <button class="btn btn-outline btn-large" id="recruiterShortcut" type="button">Switch to Recruiter View</button>
-        </div>
-
-        <div class="public-safety-note">
-          <span>PUBLIC-SAFE PORTFOLIO</span>
-          <p>Case studies are deliberately sanitized: no internal hostnames, IPs, tenant identifiers, credentials, detection coverage gaps, incident evidence, or non-public architecture.</p>
-        </div>
+        <div class="hero-actions"><a class="btn btn-primary" href="lab.html">View projects</a><a class="btn btn-outline" href="recruiter.html">Recruiter brief</a><button class="btn btn-outline" id="recruiterShortcut" type="button">Recruiter view</button></div>
       </div>
 
       <div class="hero-console" aria-label="Security engineering capability console">
@@ -228,7 +214,7 @@
       </div>
     </section>
 
-    <section class="shell" id="labs"><div class="eyebrow">VIDRARCH // ENGINEERING LAB</div><h2>Try a security decision.</h2><p class="hero-sub">Compare six working projects using synthetic evidence. Explore the architecture, review the code and see how changing one observation affects a finding.</p><div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open lab</a><a class="btn btn-outline" href="data-lens.html">Data Lens</a><a class="btn btn-outline" href="lab.html#gallery">Architecture gallery</a><a class="btn btn-outline" href="lab.html#journal">Journal</a></div></section>
+    <section class="shell" id="labs"><div class="eyebrow">VIDRARCH // ENGINEERING LAB</div><h2>Try a security decision.</h2><p class="hero-sub">Compare six working projects using synthetic evidence. Explore the architecture, review the code and see how changing one observation affects a finding.</p><div class="hero-actions"><a class="btn btn-primary" href="lab.html">Open lab</a><a class="btn btn-outline" href="lens/">Free tools</a><a class="btn btn-outline" href="lab.html#gallery">Architecture gallery</a><a class="btn btn-outline" href="lab.html#journal">Journal</a></div></section>
     <section class="shell evidence-section" id="evidence">
       <div class="section-heading split-heading">
         <div>

@@ -6,7 +6,7 @@ Ricardo Frontera · VIDRARCH Engineering Lab
 
 The brief referenced [GCHQ’s CyberChef](https://gchq.github.io/CyberChef/) as an example of composing browser transformations. The public interface and documentation were reviewed to understand that idea. This project includes no CyberChef source, branding, icons, examples, recipes, documentation text, or bundled dependencies. This is an independent project without endorsement or affiliation.
 
-The implementation uses the VIDRARCH palette and task-oriented navigation, native text codecs, Web Crypto and the browser DOM. No private application files are bundled. The complete application is data-lens.html. The offline download serializes the initial interface before case data is entered. Plans persist only a bounded list of allowlisted transformation names. Data is never encoded into share links.
+The implementation uses the VIDRARCH palette and task-oriented navigation, native text codecs, Web Crypto and the browser DOM. No private application files are bundled. The standalone advanced application is data-lens.html. Simple task pages share lens/tools.js and run directly in the page. The offline download serializes the initial interface before case data is entered. Plans persist only a bounded list of allowlisted transformation names. Data is never encoded into share links.
 
 ## Limits
 
@@ -20,7 +20,7 @@ Reusable code is covered by [LICENSE-CODE](LICENSE-CODE). Branding remains subje
 
 ## Universal toolkit
 
-Start at [the directory](https://vidrarch.github.io/lens/) or [open the workspace](https://vidrarch.github.io/data-lens.html). The workspace runs without third-party scripts. The directory and portfolio links require a connection. To work disconnected, download the offline copy from the workspace.
+Choose a task in [the directory](https://vidrarch.github.io/lens/) or [open the advanced workspace](https://vidrarch.github.io/data-lens.html). The workspace runs without third-party scripts. The directory and portfolio links require a connection. To work disconnected, download the offline copy from the workspace.
 
 Search 166 operations with Ctrl/Cmd K in Transform. Run tool replaces the sequence. Add step appends to it. Load demo replaces the current source. Reorder with drag or arrow buttons, select a step for its intermediate result and run the full sequence with Ctrl/Cmd Enter. Share only step names via a link or a plan file. Opening a shared link runs built-in sample data. An incompatible step may need a different input.
 
