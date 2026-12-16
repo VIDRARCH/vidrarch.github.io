@@ -31,7 +31,7 @@ SOFTWARE.
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Free browser tools for JSON, Base64, CSV, text comparison, image resizing, checksums and more. Chain operations locally or work offline.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-uAITr1c3rSmutYm4wIHUD080Vx1nAcaNU2SRKisqvoc='; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-L0C89F+TrSsLHlxsWD4Y01jJXhOe7JwzE3eame6Jk6o='; img-src data:; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <title>Lens Workspace · Live data transformations | VIDRARCH</title>
 <style>
@@ -128,6 +128,12 @@ header,main,footer{width:min(1480px,96%)}header{padding:12px 0}.hero{display:non
 #desk .line{gap:8px}#desk #sequence button{padding:5px 7px}#privacyline{font-size:12px}
 @media(max-width:1100px){#desk .grid{grid-template-columns:1fr}#source,#answer{height:190px;min-height:160px}}
 @media(max-width:820px){#classic.transform{display:flex;flex-direction:column;gap:10px}#library,#desk{width:100%}#library{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;padding:10px}#library .line:first-child,#libraryList,#quick,#addMode{grid-column:1/-1}#libraryList{height:128px}#libraryList button{min-height:35px}#libraryList small{padding:3px}#desk select{max-width:100%}#flow .controls{flex-wrap:wrap}#intro{margin-top:8px}#tasks button{flex-basis:29%}#privacyline{line-height:1.4}}
+#insights pre{max-height:190px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#insights h3{color:var(--mint);font-size:16px}
+#desk .grid>*{min-width:0}#foot{overflow-wrap:anywhere}
+.automatic #hint{color:var(--mint);font-size:16px}
+.automatic #example{border-color:var(--mint)}
+@media(max-width:820px){#tasks button{flex-basis:17%;min-width:60px;font-size:12px}.automatic #source,.automatic #answer{height:145px;min-height:120px}}
 </style></head>
 <body spellcheck="false">
 <header><div class="controls"><a target="_top" href="/" class="brand">VIDRARCH</a><span class="gold mono">//</span><a target="_top" href="/lens/">← Free tools</a><h1 style="font-size:19px;letter-spacing:-.02em">Lens Workspace</h1></div><div class="controls"><span class="mono"><em>●</em> NO AUTOSAVE</span><button id="wipe">Clear all</button><button id="offline">Save offline copy</button></div></header>
@@ -190,17 +196,20 @@ header,main,footer{width:min(1480px,96%)}header{padding:12px 0}.hero{display:non
 <textarea aria-labelledby="inputLabel"  id="source" autocomplete="off" placeholder="Paste UTF-8 text or drop a text file"></textarea>
 <div id="pair" hidden><label id="second" for="other">Revised JSON</label><textarea id="other"  autocomplete="off"></textarea></div>
 <div class="line"><small id="bytes"></small><button class="primary" id="execute">Analyze →</button></div></article>
-<article><div class="line"><h2>Result</h2><div class="controls"><button id="copy">Copy</button></div></div>
+<article><div class="line"><h2 id="resultTitle" aria-live="polite">Result</h2><div class="controls"><button hidden id="editDetected">Edit steps</button><button id="copy">Copy</button></div></div>
 <pre tabindex="0" id="answer" aria-label="Result"></pre><div class="line"><small id="foot"></small><button id="advance">Use result as input</button></div></article></div>
-<div id="stats"></div><p id="status" role="status"></p>
+<div id="insights"></div><div id="stats"></div><p id="status" role="status"></p>
 </section></div><details><summary>Privacy, limitations and offline use</summary>
 <p>The text editor reads up to 256 KiB of UTF-8 text per source. It processes data in this tab, without analytics or automatic storage. Hosting requests still reach GitHub Pages. For disconnected use, save the offline copy and open it in a current browser.</p>
 <p>Use synthetic or approved non-sensitive samples. Masking can miss secrets and identifying details. Inspect every result before copying it. Clipboard, downloads, browser extensions and session recovery are outside the tool’s control. Editor hashes apply to editor text after newline normalization, not original file bytes.</p>
-<p>Image downloads save the visible output to your device. Only click through to external sites when you intend to leave the tool. The offline copy always starts with synthetic examples. No inputs or results are embedded.</p></details>
+<p>Image downloads save the visible output to your device. Only click through to external sites when you intend to leave the tool. Auto starts empty and checks up to 32 KiB, with up to three decoding passes. Interpretations may be wrong. Transform provides manual control for larger inputs. Offline copies start without your data. No inputs or results are embedded.</p></details>
 <details><summary>Design credits and code license</summary><p>Data Lens is an independent VIDRARCH project. GCHQ’s <a target="_top" href="https://gchq.github.io/CyberChef/" rel="noreferrer">CyberChef</a> inspired the general idea of composing data transformations in a browser. No affiliation or endorsement is implied. This implementation uses native browser APIs and its own interface, examples and source code.</p><p>Reusable code is covered by the portfolio’s <a target="_top" href="https://github.com/VIDRARCH/vidrarch.github.io/blob/main/LICENSE-CODE">MIT license</a>. VIDRARCH branding is separate. The license text is included in the HTML source.</p></details>
 <noscript>This tool needs JavaScript to process data locally.</noscript></main>
 <footer><span>Ricardo Frontera · Independent project</span><a target="_top" href="/lab.html">Return to lab</a></footer>
 <script>'use strict';
+if(!Object.hasOwn)Object.hasOwn=(obj,key)=>Object.prototype.hasOwnProperty.call(obj,key);
+if(!String.prototype.replaceAll)Object.defineProperty(String.prototype,'replaceAll',{value:function(a,b){return this.split(a).join(b)}});
+if(typeof Element!=='undefined'&&!Element.prototype.replaceChildren)Element.prototype.replaceChildren=function(...nodes){this.textContent='';this.append(...nodes)};
 // Data Lens. All processing takes place in this document.
 const limit=262144;
 const coder=new TextEncoder();
@@ -586,7 +595,7 @@ function delimited(s,d){
 }
 for(const [name,d] of [['CSV',','],['TSV','\t']])add('Data','JSON array to '+name,'['+sampleObject+']',s=>delimited(s,d));
 add('Data','JSON array to lines','["a","b"]',s=>parse(s).map(x=>typeof x==='string'?x:JSON.stringify(x)).join('\n'));
-add('Data','Query to object','color=red&color=blue',s=>{const obj=Object.create(null);for(const [k,v] of new URLSearchParams(s))(obj[k]??=[]).push(v);return show(obj)});
+add('Data','Query to object','color=red&color=blue',s=>{const obj=Object.create(null);for(const [k,v] of new URLSearchParams(s))(obj[k]??(obj[k]=[])).push(v);return show(obj)});
 add('Data','URL breakdown','https://example.org/books?id=3#intro',s=>{const {protocol,hostname,port,pathname,search,hash}=new URL(s);return show({protocol,hostname,port,pathname,search,hash})});
 add('Data','XML structure to JSON','<book year="2026"><title>Ocean</title></book>',s=>{
  requireValue(!/<!DOCTYPE|<!ENTITY|<\?xml-stylesheet/i.test(s),'External declarations are unsupported.');
@@ -613,12 +622,90 @@ for(const [a,b,ratio,shift=0] of [
 ])for(const rev of [false,true])add('Units',rev?b+' to '+a:a+' to '+b,'42',s=>numbers(s).map(n=>{
  const y=rev?(n-shift)/ratio:n*ratio+shift;requireValue(Number.isFinite(y),'Value out of range.');return Number(y.toPrecision(12))
 }).join('\n'));
-add('Generate','UUID v4','1',s=>{requireValue(/^(?:[1-9]\d?|100)$/.test(s.trim()),'Enter how many UUIDs to generate (1–100).');return Array.from({length:+s},()=>crypto.randomUUID()).join('\n')});
+add('Generate','UUID v4','1',s=>{requireValue(/^(?:[1-9]\d?|100)$/.test(s.trim()),'Enter how many UUIDs to generate (1–100).');return Array.from({length:+s},()=>{
+ if(crypto.randomUUID)return crypto.randomUUID();
+ const v=crypto.getRandomValues(new Uint8Array(16));v[6]=64|(v[6]&15);v[8]=128|(v[8]&63);
+ return asHex(v).replace(/^(.{8})(.{4})(.{4})(.{4})/,'$1-$2-$3-$4-')
+}).join('\n')});
 add('Time','UTC to Unix milliseconds','2026-01-01T00:00:00Z',s=>{const x=moment(s);requireValue(x,'Include a time zone.');return String(Date.parse(x))});
 add('Time','UTC to RFC 1123','2026-01-01T00:00:00Z',s=>{const x=moment(s);requireValue(x,'Include a time zone.');return new Date(x).toUTCString()});
+// Only local, read-only operations are eligible for automatic execution.
+function automatic(raw){
+ const actions=[], related=[];
+ let text=raw;
+ const answer=(title,note='',output=text)=>({title,note,output,actions,related});
+ const blocked=title=>({title,note:'Use non-sensitive examples only.',output:'',actions:[],related:[]});
+ if(!raw.trim())return answer('Ready for input','','');
+ if(sizeOf(raw)>32768)return blocked('Over 32 KiB. Use Transform for larger files.');
+ function apply(name){
+  try{
+   const value=steps.get(name)(text);
+   if(typeof value!=='string'||value.length>131072||/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f]/.test(value))return false;
+   text=value;actions.push(name);return true;
+  }catch{return false}
+ }
+ for(let depth=0;depth<=3;depth++){
+  const s=text.trim();
+  if(/-----BEGIN [A-Z ]*PRIVATE KEY-----/i.test(s))return blocked('Possible private key. Clear this input.');
+  if(/^[{[]/.test(s)){
+   if((s.match(/[\[{]/g)||[]).length>500)return answer('Large structure','Formatting skipped to limit expansion.');
+   try{
+    const doc=parse(s);
+    if(apply('Format JSON')){
+     const array=Array.isArray(doc),n=array?doc.length:Object.keys(doc).length;
+     if(array&&n&&n<=100&&doc.every(x=>x&&typeof x==='object'&&!Array.isArray(x))){
+      related.push(['Fields across records',show([...new Set(doc.flatMap(Object.keys))])]);
+     }
+     return answer('JSON · '+n+(array?' item':' field')+(n===1?'':'s'),'Check original numbers and duplicate keys before reuse.');
+    }
+   }catch{}
+   if(s.includes('\n')&&apply('JSON Lines to array'))return answer('JSON Lines');
+   return answer('Check JSON syntax','Review quotes, commas and closing brackets. Showing original text.');
+  }
+  if(/^https?:\/\//i.test(s)&&apply('URL breakdown')){
+   const search=new URL(s).searchParams;
+   if(search.toString())related.push(['Query parameters',show([...search])]);
+   return answer('Web address','Parsed locally. The link was never opened.');
+  }
+  if(/^eyJ[\w-]+\.[\w-]+\.[\w-]*$/.test(s)){
+   try{
+    const [header,claims]=s.split('.').slice(0,2).map(x=>parse(decode64(x)));
+    const decoded=JSON.stringify({header,claims});
+    if((decoded.match(/[\[{]/g)||[]).length>500)return blocked('Token structure too large.');
+    return answer('Possible JWT · unverified','No signature or claims validation.',show({header,claims}));
+   }catch{return blocked('Could not read token safely.')}
+  }
+  if(/^\d{10}(?:\d{3})?$/.test(s)&&apply('Unix time to UTC')){
+   related.push(['Local time',new Date(text).toString()]);
+   return answer('Possible Unix timestamp','Shown in UTC. This could also be an identifier.');
+  }
+  if(depth===3)break;
+  if(/%[a-f\d]{2}/i.test(s)&&!s.includes(' ')&&apply('Decode URL component'))continue;
+  if(/^(?:[a-f\d]{2}){3,}$/i.test(s)&&/[a-f]/i.test(s)&&apply('Hex to UTF-8'))continue;
+  if(s.length>=4&&s.length%4!==1&&/^[\w+/-]+={0,2}$/.test(s)&&
+    (/[=+/_-]/.test(s)||(/[A-Z]/.test(s)&&/[a-z]/.test(s)))&&apply('Decode Base64'))continue;
+  break;
+ }
+ if(actions.length)return answer('Possible decoded text','Check the interpretation against the original.');
+ const rows=raw.trim().split(/\r?\n/);
+ if(rows.length>1){
+  for(const [sep,name] of [['\t','TSV to JSON'],[',','CSV to JSON']]){
+   if(rows.every(r=>r.includes(sep))&&apply(name))return answer('Possible table','First row treated as headers.');
+  }
+  const seen=new Set(), repeats=new Set();
+  for(const line of rows){const v=line.trim();if(v){if(seen.has(v))repeats.add(v);seen.add(v)}}
+  if(repeats.size&&apply('Trim each line')&&apply('Remove blank lines')&&apply('Remove duplicate lines')){
+   related.push(['Repeated values',[...repeats].join('\n')]);
+   return answer('Cleaned list','Removed blank lines and duplicates. Original order preserved.');
+  }
+ }
+ return answer('Text overview','No clear match. Open Transform for precise control.',rows.length+' lines\n'+raw.trim().split(/\s+/).length+' words\n'+sizeOf(raw)+' UTF-8 bytes');
+}
+
 const pristine='<!doctype html>\n'+document.documentElement.outerHTML;
 const by=id=>document.getElementById(id);
 const examples={
+ Auto:['Paste text, JSON, a link or a list. Lens checks formats locally and shows results as you type.','Analyze',encode64('{"project":"Lens","status":"ready","items":[1,2,3]}')],
  Diff:['Compare plain text by line position. Insertions shift later lines.', 'Compare text','Ocean\nSunrise\nBeach','Ocean\nMoonlight\nBeach\nBay'],
  Inspect:['Identify a format, count potential sensitive values and fingerprint the text.', 'Inspect text', 'connection=accepted\nsource=192.0.2.42\nuser=sam@example.test\nregion=lab-east'],
  Transform:['Paste text, then pick a tool. Use Add steps to chain tools or drag them into the workflow.', 'Run workflow',encode64('{"request":"sample","items":[3,5,8],"status":"received"}')],
@@ -632,9 +719,15 @@ function button(parent,title,action){
  const el=document.createElement('button');el.textContent=title;el.onclick=action;parent.append(el);return el;
 }
 function message(t,bad=false){by('status').textContent=t;by('status').className=bad?'bad':''}
+let proposed=[];
 function reset(){
+ proposed=[];
+ by('insights').replaceChildren();
+ by('editDetected').hidden=true;
+ by('resultTitle').textContent='Result';
+ if(task==='Auto')by('execute').hidden=true;
  clearTimeout(pending);
- revision++;last=null;by('stats').replaceChildren();by('answer').textContent='Run the selected task to see a result.';
+ revision++;last=null;by('stats').replaceChildren();by('answer').textContent=task==='Auto'?'Paste something to see the result here.':'Run the selected task to see a result.';
  by('bytes').textContent=sizeOf(by('source').value).toLocaleString()+' bytes';by('foot').textContent='No active result';
  for(const key of ['advance','copy'])by(key).disabled=true;
  message('Input stays in this tab. Use non-sensitive data.');
@@ -646,6 +739,9 @@ function renderPlan(){
 }
 function choose(name){
  wipe();task=name;
+ by('execute').hidden=name==='Auto';
+ by('example').textContent=name==='Auto'?'Try encoded JSON':'Use example';
+ by('classic').classList.toggle('automatic',name==='Auto');
  by('library').hidden=task!=='Transform';by('classic').classList.toggle('transform',task==='Transform');setChain(false);by('photo').hidden=name!=='Image';if(task==='Image')clearPic();
  by('classic').hidden=!examples[name];by('review').hidden=name!=='Events';by('verify').hidden=name!=='Verify';
  for(const b of by('tasks').children)b.setAttribute('aria-pressed',String(b.textContent===task));
@@ -654,12 +750,38 @@ function choose(name){
  by('pair').hidden=task!=='Compare'&&task!=='Diff';by('flow').hidden=task!=='Transform';
  by('inputLabel').textContent=task==='Diff'?'Original text':task==='Compare'?'Original JSON':'Source';
  const [s,r]=examples[task].slice(2);
- by('source').value=s;by('other').value=r||'';by('source').dataset.sample='yes';reset();renderPlan();
+ by('source').value=name==='Auto'?'':s;by('other').value=r||'';by('source').dataset.sample='yes';reset();renderPlan();
  run();
 }
+function preview(){
+ const data=automatic(by('source').value);
+ by('resultTitle').textContent=data.title;
+ by('answer').textContent=data.output||data.title;
+ by('foot').textContent=data.actions.join(' → ')||'Local analysis';
+ proposed=data.actions;
+ by('editDetected').hidden=!proposed.length;
+ for(const [label,value] of data.related){
+  const heading=document.createElement('h3'),body=document.createElement('pre');
+  heading.textContent=label;body.textContent=value;
+  by('insights').append(heading,body);
+ }
+ if(data.output){
+  last=data.output;
+  by('copy').disabled=by('advance').disabled=false;
+ }
+ message(data.note||'Automatic analysis · Check the result before copying.');
+}
+by('editDetected').onclick=()=>{
+ const source=by('source').value,actions=proposed.slice();
+ if(!actions.length)return;
+ choose('Transform');
+ by('source').value=source;by('source').dataset.sample='no';
+ plan=actions;renderPlan();setChain(true);run();
+};
 async function run(n=plan.length){
  reset();const id=revision;
  try{
+  if(task==='Auto'){if(by('source').value.trim())preview();return}
   const [result,counters,hint]=await analyze(task,by('source').value,by('other').value,plan.slice(0,n));
   if(id!==revision)return;
   requireValue(sizeOf(result)<=1048576,'Output exceeds 1 MiB. Split the sample.');
@@ -692,7 +814,7 @@ async function loadText(file,isPlan){
   }else{by('source').dataset.sample='no';by('source').value=s;schedule();message('File opened as text. Line endings may be normalized.')}
  }catch(e){message(e.message,true)}
 }
-for(const name of ['Transform','Inspect','Diff','Compare','Mask','Timeline','Events','Verify','Image'])button(by('tasks'),name,()=>{if(task!==name)choose(name)});
+for(const name of ['Auto','Transform','Inspect','Diff','Compare','Mask','Timeline','Events','Verify','Image'])button(by('tasks'),name,()=>{if(task!==name)choose(name)});
 for(const name of steps.keys())by('choice').add(new Option(name,name));
 by('execute').onclick=()=>run();
 by('source').oninput=()=>{by('source').dataset.sample='no';schedule()};by('other').oninput=reset;
@@ -789,7 +911,7 @@ function chart(rows){
  const times=rows.filter(r=>r.utc);
  put('span',times.length+' timed events');
  if(!times.length)return;
- const lo=Date.parse(times[0].utc),hi=Date.parse(times.at(-1).utc);
+ const lo=Date.parse(times[0].utc),hi=Date.parse(times[times.length-1].utc);
  const bins=Array.from({length:hi===lo?1:20},()=>[0,0]);
  for(const r of times){
   const b=bins[Math.floor((Date.parse(r.utc)-lo)*bins.length/(hi-lo+1))];
@@ -801,7 +923,7 @@ function chart(rows){
   bar.title=new Date(lo+Math.ceil(i*(hi-lo+1)/bins.length)).toISOString()+' · '+total+' events · '+failed+' failures';
   el(bar,'i').style.height=100*failed/(total||1)+'%';
  });
- put('start',times[0].utc.slice(0,19).replace('T',' '));put('finish',times.at(-1).utc.slice(0,19).replace('T',' '));
+ put('start',times[0].utc.slice(0,19).replace('T',' '));put('finish',times[times.length-1].utc.slice(0,19).replace('T',' '));
 }
 function focusValue(k,v){picked.set(k,v);draw()}
 function draw(start=0){
@@ -913,6 +1035,11 @@ by('replaceMode').onclick=()=>setChain(false);
 by('chainMode').onclick=()=>setChain(true);
 function schedule(){
  reset();
+ if(task==='Auto'&&by('source').value.trim()){
+  by('answer').textContent='Checking formats…';
+  pending=setTimeout(()=>run(),180);
+  return;
+ }
  if(task==='Transform'&&plan.length&&by('source').value&&by('live').checked){
   if(sizeOf(by('source').value)>65536){message('Large input. Select Run workflow to update the result.');return}
   pending=setTimeout(()=>run(),230)
@@ -1056,7 +1183,7 @@ function launch(){
  }
  const routes={base64:'Decode Base64','json-formatter':'Format JSON','hash-generator':'SHA-256','timestamp-converter':'Unix time to UTC','csv-to-json':'CSV to JSON','uuid-generator':'UUID v4'};
  if(Object.hasOwn(routes,key))return preset([routes[key]],true);
- const modes={events:'Events','text-diff':'Diff',image:'Image',verify:'Verify',inspect:'Inspect'};choose(Object.hasOwn(modes,key)?modes[key]:'Transform')
+ const modes={events:'Events','text-diff':'Diff',image:'Image',verify:'Verify',inspect:'Inspect'};choose(Object.hasOwn(modes,key)?modes[key]:'Auto')
 }
 launch();
 </script>

@@ -32,3 +32,20 @@ test.equal(steps.get('URL slug')('Café au lait'),'cafe-au-lait');
 test.equal(steps.get('Median')('1 8 6 4'),'5');
 test.equal(steps.get('Decimal bytes to UTF-8')('72 105'),'Hi');
 test.throws(()=>steps.get('Binary to Decimal')('201'));
+
+const autoPreview=new Function(logic+';return automatic')();
+for(const [source,expected] of [
+ ['SGVsbG8=','Hello'],['48656c6c6f','Hello'],['%7B%22v%22%3A1%7D','"v": 1'],
+ ['eyJhIjoxfQ==','"a": 1'],['1700000000','2023-11-14'],[' A\nB\nA','A\nB'],
+ ['a,b\n1,2','"b": "2"'],['a\tb\n1\t2','"a": "1"'],['{"a":1}\n{"a":2}','"a": 2'],
+ ['eyJhbGciOiJub25lIn0.eyJhIjoxfQ.','"claims"'],['hello there','2 words']
+]){
+ const found=autoPreview(source);
+ test.ok(found.output.includes(expected),source);
+ test.ok(found.actions.every(name=>steps.has(name)));
+}
+test.equal(autoPreview('A'.repeat(32769)).output,'');
+test.equal(autoPreview('-----BEGIN '+'PRIVATE KEY-----').output,'');
+test.equal(autoPreview(btoa('-----BEGIN '+'PRIVATE KEY-----')).output,'');
+test.equal(autoPreview('https://example.test/?x=1&x=2').related.length,1);
+test.equal(autoPreview('{"bad":').title,'Check JSON syntax');
